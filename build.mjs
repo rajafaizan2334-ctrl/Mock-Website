@@ -2,6 +2,10 @@ import { mkdirSync, writeFileSync, copyFileSync, cpSync, rmSync, existsSync } fr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site, pillars, services, cases as allCases, steps, clients, reels, social } from "./src/data.mjs";
+import { createHash } from "node:crypto";
+import { readFileSync as _rf } from "node:fs";
+const _h = (f) => createHash("md5").update(_rf(new URL(f, import.meta.url))).digest("hex").slice(0, 8);
+const ASSET_V = { css: _h("./assets/css/site.css"), js: _h("./assets/js/site.js") };
 // Only real cases go live; example cases stay in data.mjs (real: false) until replaced.
 const cases = allCases.filter((c) => c.real);
 
@@ -326,7 +330,7 @@ function layout({ title, desc, r = "", current = "", body, bodyClass = "" }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="${r}assets/css/site.css">
+  <link rel="stylesheet" href="${r}assets/css/site.css?v=${ASSET_V.css}">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="${bodyClass}">
@@ -341,7 +345,7 @@ ${footer(r)}
     <iframe data-modal-embed title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
   </div>
   <script src="${r}assets/vendor/motion.js"></script>
-  <script src="${r}assets/js/site.js"></script>
+  <script src="${r}assets/js/site.js?v=${ASSET_V.js}"></script>
   <script>window.CM_CHAT = { webhookUrl: ${JSON.stringify(site.chatWebhook || "")}, whatsapp: ${JSON.stringify(site.whatsapp)} };</script>
   <script src="${r}assets/js/chat.js" defer></script>
 </body>
