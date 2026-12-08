@@ -880,3 +880,20 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spa
 .film-cap strong { font-size: 20px; letter-spacing: -0.02em; }
 .film-cap .link-arrow { margin-left: auto; font-size: 14px; }
 @media (max-width: 900px) { .films-grid { grid-template-columns: 1fr; } }
+
+/* ===== v3.1: Diensten menu with photo cards (CRE8-style) ===== */
+.mega2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 28px; }
+.mega2-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mega2-card { display: flex; flex-direction: column; gap: 12px; padding: 8px; border-radius: 12px; transition: background-color 0.2s; }
+.mega2-card:hover, .mega2-card:focus-visible { background: rgba(243, 240, 234, 0.06); }
+.mega2-img { display: block; border-radius: 8px; overflow: hidden; aspect-ratio: 1; }
+.mega2-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.mega2-card:hover .mega2-img img { transform: scale(1.05); }
+.mega2-txt { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 4px; }
+.mega2-txt strong { font-size: 16px; }
+.mega2-txt small { font-size: 13px; color: var(--muted); }
+.mega2-more { display: grid; gap: 18px; align-content: start; border-left: 1px solid var(--line); padding-left: 24px; }
+.mega2-label { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.mega2-more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.mega2-more a { font-size: 14px; color: var(--fg); opacity: 0.85; }
+.mega2-more a:hover { opacity: 1; color: var(--accent); }

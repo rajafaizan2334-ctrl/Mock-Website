@@ -64,18 +64,6 @@ const play = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-
 const waIcon = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>`;
 
 function header(r, current) {
-  const col = (p) => `
-          <div class="mega-col">
-            <a class="mega-head" href="${r}diensten.html#${p.key}"><span class="mono">${p.no}</span>${p.title}</a>
-            <ul>
-              ${services
-                .filter((s) => s.pillar === p.key)
-                .map(
-                  (s) => `<li><a class="mega-link" href="${r}diensten/${s.slug}.html"><span class="mega-title">${esc(s.title)}</span><span class="mega-sub">${esc(s.menu)}</span>${arrowRight}</a></li>`
-                )
-                .join("")}
-            </ul>
-          </div>`;
   const nav = (href, label, key) => `<a class="nav-link${current === key ? " is-active" : ""}" href="${r}${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`;
   return `
   <a class="skip" href="#main">Naar de inhoud</a>
@@ -89,9 +77,19 @@ function header(r, current) {
         <div class="has-mega" data-mega>
           <button class="nav-link${current === "diensten" ? " is-active" : ""}" type="button" aria-expanded="false" aria-controls="mega" data-mega-toggle>Diensten ${chevron}</button>
           <div class="mega" id="mega" data-mega-panel>
-            <div class="mega-grid">${pillars.map(col).join("")}</div>
+            <div class="mega2">
+              <div class="mega2-cards">
+                ${["short-form-content", "aftermovies", "website-laten-maken", "webshop-laten-maken"].map(serviceBy).map((s) => `<a class="mega2-card mega-col" href="${r}diensten/${s.slug}.html"><span class="mega2-img">${img(s.img, "", { w: 600, ratio: 1, sizes: "240px" })}</span><span class="mega2-txt"><strong>${esc(s.title)}</strong><small>${esc(s.menu)}</small></span></a>`).join("")}
+              </div>
+              <div class="mega2-more">
+                ${pillars.map((p) => {
+                  const rest = services.filter((s) => s.pillar === p.key && !["short-form-content", "aftermovies", "website-laten-maken", "webshop-laten-maken"].includes(s.slug));
+                  return rest.length ? `<div class="mega-col"><span class="mega2-label mono">${p.title}</span><ul>${rest.map((s) => `<li><a href="${r}diensten/${s.slug}.html">${esc(s.title)}</a></li>`).join("")}</ul></div>` : "";
+                }).join("")}
+              </div>
+            </div>
             <div class="mega-foot">
-              <span><span class="rec-dot"></span> Video, foto, design en AI onder één dak</span>
+              <span><span class="rec-dot"></span> Video, websites en design onder één dak</span>
               <a href="${r}diensten.html">Alle diensten ${arrowRight}</a>
             </div>
           </div>
@@ -635,6 +633,7 @@ function casePage(c, i) {
         <p class="lead" data-reveal>${esc(c.summary)}</p>
         <div class="hero-actions" data-reveal>
           ${film ? `<a class="btn btn-accent" href="#film">Bekijk het werk ${arrow}</a>` : ""}
+          ${c.url ? `<a class="btn btn-accent" href="${c.url}" target="_blank" rel="noopener">Bekijk de website ${arrow}</a>` : ""}
           <a class="btn btn-ghost" href="${r}contact.html">Plan een kennismaking</a>
         </div>
       </div>
@@ -662,7 +661,7 @@ function casePage(c, i) {
         <h2 class="display-m" data-split>${split(c.vraagTitle || "Wat wilde de klant *bereiken?*")}</h2>
         <p class="lead" data-reveal>${esc(c.vraag)}</p>
       </div>
-      <figure class="case2-q-img${c.vertical ? " is-vertical" : ""}" data-reveal>${img(c.vraagImg || c.gallery[0], `${c.client} in beeld`, { w: 1400, ratio: c.vertical ? 9 / 16 : 4 / 3, sizes: "(min-width: 900px) 45vw, 94vw" })}</figure>
+      <figure class="case2-q-img${c.vertical || c.vraagTall ? " is-vertical" : ""}" data-reveal>${img(c.vraagImg || c.gallery[0], `${c.client} in beeld`, { w: 1400, ratio: c.vertical || c.vraagTall ? 9 / 16 : 4 / 3, sizes: "(min-width: 900px) 45vw, 94vw" })}</figure>
     </div>
   </section>
   ${steps.length ? `
@@ -964,5 +963,8 @@ if (process.argv.includes("--public")) {
   rmSync(out, { recursive: true, force: true });
   const entries = ["index.html", "cases.html", "diensten.html", "over-ons.html", "contact.html", "privacybeleid.html", "algemene-voorwaarden.html", "contact-verzenden.php", "cases", "diensten", "assets"];
   for (const e of entries) cpSync(join(ROOT, e), join(out, e), { recursive: true });
+  const day = new Date().toISOString().slice(0, 10);
+  const urls = ["", "cases.html", "diensten.html", "over-ons.html", "contact.html", ...cases.map((c) => `cases/${c.slug}.html`), ...services.map((s) => `diensten/${s.slug}.html`), "privacybeleid.html"];
+  writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>https://captain-media.nl/${u}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   console.log("Copied site to public/ for deployment.");
 }
