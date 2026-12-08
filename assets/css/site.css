@@ -694,7 +694,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spa
 .footer-contact li { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; }
 .fc-ico { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--bg-3); display: grid; place-items: center; }
 .fc-ico svg { width: 16px; height: 16px; color: var(--accent); }
-.trustbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 32px; overflow: hidden; }
+.trustbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 32px; overflow: hidden; }
 .trustbar > div { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .trustbar > div + div { border-left: 1px solid var(--line); }
 .trustbar strong { font-size: 18px; letter-spacing: -0.02em; }
@@ -723,8 +723,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spa
   .svc3-head, .reels-head, .featured-grid, .founder-grid { grid-template-columns: 1fr; }
   .svc3-grid { grid-template-columns: 1fr; }
   .svc3-media { aspect-ratio: 16 / 11; }
-  .trustbar { grid-template-columns: 1fr 1fr; }
-  .trustbar > div:nth-child(3) { border-left: 0; }
+  .trustbar { grid-template-columns: 1fr; }
+  .trustbar > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .trustbar > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .founder-facts { grid-template-columns: 1fr; }
   .footer-social { margin-left: 0; }
@@ -871,3 +871,5 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spa
 .case2-more-all strong { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -0.035em; }
 .case2-more-all .link-arrow { align-self: flex-start; }
 @media (max-width: 900px) { .case2-step-list.is-cols, .case2-more-grid.is-few { grid-template-columns: 1fr; } .case2-step-list.is-cols figure { max-width: 420px; } }
+
+.cta .cta-title { font-size: clamp(36px, 4.4vw, 64px); max-width: 14ch; margin: 14px 0 20px; }

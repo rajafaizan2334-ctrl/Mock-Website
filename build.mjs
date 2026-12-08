@@ -151,7 +151,7 @@ function ctaBlock(r, title = "Klaar voor de *opname?*") {
     <div class="wrap cta-grid">
       <div>
         <p class="eyebrow" data-reveal>Laten we iets moois maken</p>
-        <h2 class="display-xl" data-split>${split(title)}</h2>
+        <h2 class="display-l cta-title" data-split>${split(title)}</h2>
         <p class="lead" data-reveal>Vertel ons wat je wilt maken. Binnen één werkdag hoor je van ons, met een eerlijk advies en een heldere planning.</p>
       </div>
       ${callsheet(r)}
@@ -226,10 +226,9 @@ function footer(r) {
         </div>
       </div>
       <div class="trustbar">
-        <div><strong>Sinds 2016</strong><span>Eigen bedrijf in beeld en ontwerp</span></div>
+        <div><strong>Sinds 2016</strong><span>Vanuit Tollebeek, actief in de regio</span></div>
         <div class="trust-logos"><img src="${r}assets/img/logos/gemeente-urk.webp" alt="Gemeente Urk" loading="lazy"><img src="${r}assets/img/logos/linda-foundation.webp" alt="LINDA.foundation" loading="lazy"><span>Vertrouwd door ${clients.length} merken</span></div>
         <div><strong>Alles onder één dak</strong><span>Video, websites en design</span></div>
-        <div><strong>KvK 71521224</strong><span>Captain Media, Tollebeek</span></div>
       </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} Captain Media</span>
