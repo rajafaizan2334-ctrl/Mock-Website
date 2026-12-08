@@ -96,6 +96,16 @@ export const services = [
       ["Plaatsen jullie de content ook?", "We leveren kant-en-klare video's met suggesties voor captions. Plaatsen en community management doe je zelf of met je marketingpartner."],
       ["Kunnen we maandelijks samenwerken?", "Ja. Veel klanten kiezen voor een vaste contentdag per maand, zodat er altijd nieuwe video's klaarstaan."],
     ],
+    // v3: real work right below the hero + formats as cards
+    showcaseReels: ["polar-rock-meet-the-crew", "deo-volente-kranen", "polar-rock-fitness-club", "deo-volente-terug-in-het-water", "polar-rock-zonnebrillen", "deo-volente-onderkant-schip"],
+    showcaseTitle: "Reels die we *maakten*",
+    showcaseText: "Een vaste reeks reels voor Hartman Seatrade, van de bemanning aan boord tot het schip dat weer te water gaat. Klik op een reel om hem met geluid te bekijken.",
+    formats: [
+      ["Contentdag per maand", "Eén vaste draaidag per maand, goed voor tien tot dertig korte video's. Zo staat er altijd nieuwe content klaar."],
+      ["Serie per project", "Een reeks reels rond één project of moment, zoals de Deo Volente voor Hartman Seatrade: van het werk aan boord tot het schip weer te water."],
+      ["Werving op social", "Collega's die laten zien hoe het echt is op het werk. Kort, eerlijk en met humor, zoals 'Polar Rock Fitness Club'."],
+      ["Event & actie", "Snelle reels van je evenement, opening of actie, klaar om direct te delen terwijl iedereen er nog over praat."],
+    ],
     img: "/assets/media/cases/hartman-seatrade/reel3-water-12.jpg",
   },
   {
@@ -453,6 +463,21 @@ export const cases = [
     vraag: "De organisatie wilde de editie van 2026 vastleggen in een aftermovie die de sfeer van de dag laat voelen, voor de lopers, de supporters en de partners van het evenement.",
     aanpak: "We filmden de hele dag, met camera's langs de route en een drone boven de haven en de straten van Urk. Van de lopers aan de start tot de supporters met spandoeken en de emotie bij de finish. In de montage brachten we alles samen op het ritme van de muziek.",
     resultaat: "Een aftermovie van ruim twee minuten in 4K, klaar voor de website en social media van het evenement.",
+    branche: "Sportevenement",
+    eyebrow: "Aftermovie · drone · montage",
+    preview: "/assets/media/cases/fish-potato-run/preview.mp4",
+    highlights: [
+      { big: "2:06", label: "Minuten aftermovie", note: "Van de start tot de finish in één film." },
+      { big: "1 dag", label: "Op locatie gefilmd", note: "Camera's langs de route, van de eerste tot de laatste loper." },
+      { big: "Drone", label: "Urk vanuit de lucht", note: "De haven, de straten en het lint van lopers erdoorheen." },
+    ],
+    vraagTitle: "Hoe laat je de sfeer van een hele dag *in een paar minuten* voelen?",
+    steps: [
+      { title: "Langs de route", text: "We stonden met camera's langs het parcours: van de lopers aan de start tot de supporters met spandoeken langs de kant.", img: "/assets/media/cases/fish-potato-run/still-14.jpg" },
+      { title: "Boven Urk", text: "Met de drone filmden we de haven en de straten van bovenaf, zodat je ziet hoe het hele dorp meeleeft.", img: "/assets/media/cases/fish-potato-run/still-20.jpg" },
+      { title: "Op het ritme van de muziek", text: "In de montage brachten we alles samen: de spanning bij de start, de inspanning onderweg en de emotie bij de finish.", img: "/assets/media/cases/fish-potato-run/still-116.jpg" },
+    ],
+    photos: ["/assets/media/cases/fish-potato-run/still-56.jpg", "/assets/media/cases/fish-potato-run/still-90.jpg", "/assets/media/cases/fish-potato-run/still-102.jpg"],
   },
   {
     slug: "hartman-seatrade-deo-volente",
@@ -469,6 +494,24 @@ export const cases = [
     vraag: "Hartman Seatrade wilde het werk aan de Deo Volente laten zien op social media, op een manier die past bij hoe snel mensen door hun feed scrollen.",
     aanpak: "We filmden op en rond het schip: de bemanning aan het werk, de kranen aan boord en vanuit de lucht het droogdok en de haven. In de montage maakten we er korte, dynamische reels van in 9:16.",
     resultaat: "Een serie reels voor Instagram, TikTok en LinkedIn, met onder meer 'Kranen' en 'Terug in het water'.",
+    branche: "Scheepvaart",
+    eyebrow: "Short form content · reels · drone",
+    preview: "/assets/media/reels/deo-volente-terug-in-het-water-preview.mp4",
+    previewPoster: "/assets/media/reels/deo-volente-terug-in-het-water.jpg",
+    vertical: true,
+    vraagImg: "/assets/media/cases/hartman-seatrade/reel3-water-17.jpg",
+    highlights: [
+      { big: "4", label: "Reels over de Deo Volente", note: "Van het werk aan de kranen tot het schip weer te water gaat." },
+      { big: "9:16", label: "Gemaakt voor mobiel", note: "Voor Instagram, TikTok en LinkedIn." },
+      { big: "8", label: "Reels voor Hartman Seatrade", note: "Samen met de serie over de Polar Rock." },
+    ],
+    vraagTitle: "Hoe laat je zwaar werk aan een schip zien *in een feed die snel scrolt?*",
+    steps: [
+      { title: "Aan boord", text: "We filmden de bemanning aan het werk en de kranen aan boord, dichtbij en zonder poespas.", img: "/assets/media/cases/hartman-seatrade/reel1-kranen-22.jpg" },
+      { title: "Vanuit de lucht", text: "Met de drone legden we het droogdok en de haven vast, zodat je ziet hoe groot het schip en het werk zijn.", img: "/assets/media/cases/hartman-seatrade/reel3-water-12.jpg" },
+      { title: "Kort en dynamisch", text: "In de montage maakten we er korte reels van in 9:16, met een sterke opening zodat mensen blijven kijken.", img: "/assets/media/cases/hartman-seatrade/reel3-water-22.jpg" },
+    ],
+    reels: ["deo-volente-kranen", "deo-volente-onderkant-schip", "deo-volente-terug-in-het-water", "deo-volente-werkzaamheden"],
   },
   {
     slug: "havenfestival-aftermovie",

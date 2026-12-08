@@ -159,6 +159,28 @@ function ctaBlock(r, title = "Klaar voor de *opname?*") {
   </section>`;
 }
 
+function ctaFounder(r, title = "Klaar om je verhaal *in beeld* te zetten?", dienst = "") {
+  return `
+  <section class="section cta-founder">
+    <div class="wrap cta-founder-grid">
+      <div>
+        <p class="eyebrow" data-reveal>Plan een kennismaking</p>
+        <h2 class="display-l" data-split>${split(title)}</h2>
+        <p class="lead" data-reveal>Vertel wat je wilt maken. Binnen één werkdag hoor je van ons, met een eerlijk advies en een heldere planning.</p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-accent" href="${r}contact.html${dienst ? `?dienst=${dienst}` : ""}">Plan een kennismaking ${arrow}</a>
+          <a class="btn btn-ghost" href="${site.whatsapp}" target="_blank" rel="noopener">${waIcon} WhatsApp</a>
+        </div>
+        <p class="cta-phone mono" data-reveal>Of bel direct: <a href="tel:${site.phoneHref}">${site.phone}</a></p>
+      </div>
+      <figure class="cta-founder-photo" data-reveal>
+        ${img("/assets/img/jacob-filmt.webp", `${site.owner} aan het filmen`, { w: 900, ratio: 4 / 5, sizes: "(min-width: 900px) 34vw, 90vw" })}
+        <figcaption><strong>${esc(site.owner)}</strong><span>Oprichter Captain Media</span></figcaption>
+      </figure>
+    </div>
+  </section>`;
+}
+
 function footer(r) {
   const ico = {
     pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
@@ -394,18 +416,18 @@ function logoRow(r, { cls = "" } = {}) {
   </section>`;
 }
 
-function reelsWall(r) {
+function reelsWall(r, { list = reels, eyebrow = "Short form content", title = "Reels die je laten|*stoppen met scrollen*", text = "Een vaste reeks korte video's voor Hartman Seatrade: van de bemanning aan boord tot het moment dat het schip weer te water gaat. Klik op een reel om hem met geluid te bekijken.", cls = "", id = "werk" } = {}) {
   return `
-  <section class="section reels" id="werk">
+  <section class="section reels ${cls}" id="${id}">
     <div class="wrap reels-head">
       <div>
-        <p class="eyebrow" data-reveal>Short form content</p>
-        <h2 class="display-l" data-split>${split("Reels die je laten|*stoppen met scrollen*")}</h2>
+        <p class="eyebrow" data-reveal>${eyebrow}</p>
+        <h2 class="display-l" data-split>${split(title)}</h2>
       </div>
-      <p class="lead" data-reveal>Een vaste reeks korte video's voor Hartman Seatrade: van de bemanning aan boord tot het moment dat het schip weer te water gaat. Klik op een reel om hem met geluid te bekijken.</p>
+      <p class="lead" data-reveal>${text}</p>
     </div>
     <div class="reels-track" data-reels>
-      ${reels
+      ${list
         .map(
           ([slug, client, title]) => `
       <button class="reel" type="button" data-play="${r}assets/media/reels/${slug}.mp4" aria-label="Bekijk de reel ${esc(title)} voor ${esc(client)}">
@@ -479,7 +501,7 @@ function homePage() {
 
   ${logoRow(r)}
 
-  <section class="section svc3">
+  <section class="section svc3 light">
     <div class="wrap">
       <div class="section-head svc3-head">
         <div>
@@ -511,7 +533,7 @@ function homePage() {
 
   ${reelsWall(r)}
 
-  <section class="section featured">
+  <section class="section featured light">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-reveal>Uitgelicht werk</p>
@@ -533,7 +555,7 @@ function homePage() {
 
   ${stepsBlock()}
 
-  <section class="section founder">
+  <section class="section founder light">
     <div class="wrap founder-grid">
       <figure class="founder-photo" data-reveal>
         ${img(site.ownerPhoto, site.owner, { w: 900, ratio: 4 / 5, sizes: "(min-width: 900px) 36vw, 90vw" })}
@@ -583,64 +605,103 @@ function casesPage() {
 
 function casePage(c, i) {
   const r = "../";
-  const next = cases[(i + 1) % cases.length];
-  const p = pillarOf(c.category);
+  const others = cases.filter((o) => o.slug !== c.slug);
   const svc = c.services.map(serviceBy);
-  const body = `
-  <section class="case-hero">
-    <div class="case-hero-media" data-parallax>${img(c.img, "", { w: 2200, eager: true })}</div>
+  const steps = c.steps || [];
+  const media = c.preview
+    ? `<video muted loop playsinline autoplay preload="none" poster="${c.previewPoster || c.img}" data-autoplay><source src="${c.preview}" type="video/mp4"></video>`
+    : img(c.img, "", { w: 1600, eager: true });
+  const film = c.reels
+    ? reelsWall(r, { list: reels.filter(([slug]) => c.reels.includes(slug)), eyebrow: "Het werk", title: "Bekijk de *reels*", text: "Klik op een reel om hem met geluid te bekijken.", id: "film" })
+    : c.video
+    ? `
+  <section class="section case2-film" id="film">
     <div class="wrap">
-      <a class="back mono" href="${r}cases.html">← Alle cases</a>
-      <p class="eyebrow" data-reveal>${esc(c.client)}</p>
-      <h1 class="display-xl" data-split data-split-now>${split(c.title)}</h1>
+      <div class="case2-head"><p class="eyebrow" data-reveal>Het werk</p><h2 class="display-l" data-split>${split("Bekijk de *film*")}</h2></div>
+      <button class="film-frame" type="button" data-play="${esc(c.video)}" data-cursor-label="Afspelen" aria-label="Video van ${esc(c.client)} afspelen">
+        ${img(c.img, "", { w: 2000, ratio: 16 / 9, sizes: "(min-width: 1400px) 1320px, 94vw" })}
+        <span class="film-play">${play}</span>
+        <span class="film-hud mono"><span class="rec-dot"></span> ${esc(c.client.toUpperCase())} · ${c.year}</span>
+      </button>
     </div>
-  </section>
-  <section class="section case-body">
-    <div class="wrap">
-      <dl class="case-facts" data-reveal>
-        <div><dt>Klant</dt><dd>${esc(c.client)}</dd></div>
-        <div><dt>Discipline</dt><dd>${p.title}</dd></div>
-        <div><dt>Diensten</dt><dd>${svc.map((s) => `<a href="${r}diensten/${s.slug}.html">${esc(s.title)}</a>`).join(", ")}</dd></div>
-        <div><dt>Jaar</dt><dd>${c.year}</dd></div>
-      </dl>
-      <p class="case-summary" data-reveal>${esc(c.summary)}</p>
-      <div class="case-chapters">
-        <div class="chapter" data-reveal><span class="mono">01 · De vraag</span><p>${esc(c.vraag)}</p></div>
-        <div class="chapter" data-reveal><span class="mono">02 · De aanpak</span><p>${esc(c.aanpak)}</p></div>
-        <div class="chapter" data-reveal><span class="mono">03 · Het resultaat</span><p>${esc(c.resultaat)}</p></div>
+  </section>`
+    : "";
+  const body = `
+  <section class="case2-hero">
+    <div class="wrap case2-hero-grid">
+      <div class="case2-hero-txt">
+        <nav class="case2-crumb mono" aria-label="Kruimelpad"><a href="${r}cases.html">Cases</a> <span>/</span> ${esc(c.client)}</nav>
+        <p class="eyebrow" data-reveal>${esc(c.eyebrow || c.client)}</p>
+        <h1 class="display-xl" data-split data-split-now>${split(c.title)}</h1>
+        <p class="lead" data-reveal>${esc(c.summary)}</p>
+        <div class="hero-actions" data-reveal>
+          ${film ? `<a class="btn btn-accent" href="#film">Bekijk het werk ${arrow}</a>` : ""}
+          <a class="btn btn-ghost" href="${r}contact.html">Plan een kennismaking</a>
+        </div>
+      </div>
+      <div class="case2-hero-side" data-reveal>
+        <div class="case2-media${c.vertical ? " is-vertical" : ""}">${media}</div>
+        <dl class="case2-meta">
+          <div><dt>Klant</dt><dd>${esc(c.client)}</dd></div>
+          ${c.branche ? `<div><dt>Branche</dt><dd>${esc(c.branche)}</dd></div>` : ""}
+          <div><dt>Diensten</dt><dd>${svc.map((x) => `<a href="${r}diensten/${x.slug}.html">${esc(x.title)}</a>`).join(", ")}</dd></div>
+          <div><dt>Jaar</dt><dd>${c.year}</dd></div>
+        </dl>
       </div>
     </div>
   </section>
-  <section class="case-film">
+  ${c.highlights ? `
+  <section class="light case2-stats">
+    <div class="wrap case2-stats-grid">
+      ${c.highlights.map((h) => `<div class="case2-stat" data-reveal><strong>${esc(h.big)}</strong><span>${esc(h.label)}</span><p>${esc(h.note)}</p></div>`).join("")}
+    </div>
+  </section>` : ""}
+  <section class="section light case2-q">
+    <div class="wrap case2-q-grid">
+      <div>
+        <p class="eyebrow" data-reveal>De vraag</p>
+        <h2 class="display-m" data-split>${split(c.vraagTitle || "Wat wilde de klant *bereiken?*")}</h2>
+        <p class="lead" data-reveal>${esc(c.vraag)}</p>
+      </div>
+      <figure class="case2-q-img${c.vertical ? " is-vertical" : ""}" data-reveal>${img(c.vraagImg || c.gallery[0], `${c.client} in beeld`, { w: 1400, ratio: c.vertical ? 9 / 16 : 4 / 3, sizes: "(min-width: 900px) 45vw, 94vw" })}</figure>
+    </div>
+  </section>
+  ${steps.length ? `
+  <section class="section case2-steps">
     <div class="wrap">
-      ${c.video
-        ? `<button class="film-frame" type="button" data-play="${esc(c.video)}" data-cursor-label="Afspelen" aria-label="Video van ${esc(c.client)} afspelen">
-        ${img(c.gallery[0], "", { w: 2000, ratio: 16 / 9, sizes: "(min-width: 1400px) 1320px, 94vw" })}
-        <span class="film-play">${play}</span>
-        <span class="film-hud mono"><span class="rec-dot"></span> ${esc(c.client.toUpperCase())} · ${c.year}</span>
-      </button>`
-        : `<figure class="film-frame is-still">
-        ${img(c.gallery[0], `${esc(c.client)}`, { w: 2000, ratio: 16 / 9, sizes: "(min-width: 1400px) 1320px, 94vw" })}
-        <span class="film-hud mono"><span class="rec-dot"></span> ${esc(c.client.toUpperCase())} · ${c.year}</span>
-      </figure>`}
+      <div class="case2-head"><p class="eyebrow" data-reveal>De aanpak</p><h2 class="display-l" data-split>${split("Zo hebben we *het aangepakt*")}</h2></div>
+      <ol class="case2-step-list${c.vertical ? " is-cols" : ""}">
+        ${steps.map((st, n) => `
+        <li class="case2-step${n % 2 ? " flip" : ""}${c.vertical ? " is-vertical" : ""}">
+          <div class="case2-step-txt" data-reveal><span class="mono">0${n + 1}</span><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>
+          <figure data-reveal>${img(st.img, `${c.client}: ${st.title}`, { w: 1400, ratio: c.vertical ? 9 / 16 : 16 / 10, sizes: "(min-width: 900px) 50vw, 94vw" })}</figure>
+        </li>`).join("")}
+      </ol>
+    </div>
+  </section>` : ""}
+  ${film}
+  <section class="section light case2-result">
+    <div class="wrap">
+      <div class="case2-result-grid">
+        <div><p class="eyebrow" data-reveal>Het resultaat</p><h2 class="display-m" data-split>${split("Wat het *opleverde*")}</h2></div>
+        <p class="lead" data-reveal>${esc(c.resultaat)}</p>
+      </div>
+      ${c.photos ? `<div class="case2-photos">${c.photos.map((ph, n) => `<figure data-reveal>${img(ph, `${c.client}, beeld ${n + 1}`, { w: 1200, ratio: 4 / 3, sizes: "(min-width: 900px) 31vw, 94vw" })}</figure>`).join("")}</div>` : ""}
     </div>
   </section>
-  <section class="section gallery">
-    <div class="wrap gallery-grid">
-      ${c.gallery
-        .slice(1)
-        .concat([c.img])
-        .map((g, n) => `<figure class="g-item g-${n}" data-reveal>${img(g, `${c.client}, beeld ${n + 1}`, { w: 1400, ratio: n === 2 ? 21 / 9 : 4 / 5, sizes: n === 2 ? "94vw" : "(min-width: 900px) 46vw, 94vw" })}</figure>`)
-        .join("")}
+  ${others.length ? `
+  <section class="section case2-more">
+    <div class="wrap">
+      <div class="case2-head case2-head-row"><div><p class="eyebrow" data-reveal>Meer werk</p><h2 class="display-l" data-split>${split("Meer *cases*")}</h2></div><a class="link-arrow" href="${r}cases.html">Bekijk alle cases ${arrow}</a></div>
+      <div class="case2-more-grid${others.length < 3 ? " is-few" : ""}">${others.slice(0, 3).map((o) => caseCard(o, r)).join("")}${others.length < 3 ? `
+        <a class="case2-more-all" href="${r}cases.html" data-reveal>
+          <span class="mono">Ook gewerkt voor</span>
+          <strong>${clients.slice(0, 6).map(([, name]) => esc(name)).join(", ")} en meer.</strong>
+          <span class="link-arrow">Bekijk al ons werk ${arrow}</span>
+        </a>` : ""}</div>
     </div>
-  </section>
-  <section class="next-case">
-    <a href="${r}cases/${next.slug}.html" class="wrap next-link" data-cursor-label="Volgende">
-      <span class="mono">Volgende case</span>
-      <span class="next-title">${rich(next.title)}</span>
-      <span class="next-client">${esc(next.client)} ${arrow}</span>
-    </a>
-  </section>`;
+  </section>` : ""}
+  ${ctaFounder(r, "Ook zo'n project *voor jouw bedrijf?*", c.services[0])}`;
   return layout({ title: `${plain(c.title)} | ${c.client} | Captain Media`, desc: c.summary, r, current: "cases", body });
 }
 
@@ -691,12 +752,25 @@ function servicePage(s) {
       </div>
     </div>
   </section>
+  ${s.showcaseReels ? reelsWall(r, { list: s.showcaseReels.map((slug) => reels.find((x) => x[0] === slug)).filter(Boolean), eyebrow: "Recent werk", title: s.showcaseTitle || "Recent *werk*", text: s.showcaseText || "", id: "werk", cls: "svc-showcase" }) : ""}
   <section class="section svc-intro">
     <div class="wrap svc-intro-grid">
       <p class="eyebrow" data-reveal>${p.no} · ${p.title}</p>
       <p class="intro-text" data-reveal>${esc(s.intro)}</p>
     </div>
   </section>
+  ${
+    s.formats
+      ? `<section class="section light formats">
+    <div class="wrap">
+      <div class="section-head svc3-head"><div><p class="eyebrow" data-reveal>Formats</p><h2 class="display-l" data-split>${split("Formats die passen bij|*wat je nu nodig hebt*")}</h2></div><p class="lead" data-reveal>Kies wat bij je bedrijf past, of combineer. We denken mee over wat het meeste oplevert.</p></div>
+      <div class="formats-grid">
+        ${s.formats.map(([t, d], i) => `<article class="format-card" data-reveal><span class="mono">${String(i + 1).padStart(2, "0")}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}
+      </div>
+    </div>
+  </section>`
+      : ""
+  }
   <section class="section deliver">
     <div class="wrap">
       <div class="section-head"><p class="eyebrow" data-reveal>Wat je krijgt</p><h2 class="display-l" data-split>${split("Alles voor een *scherp* resultaat")}</h2></div>
@@ -740,7 +814,7 @@ function servicePage(s) {
   </section>`
       : ""
   }
-  <section class="section faq">
+  <section class="section faq light">
     <div class="wrap faq-grid">
       <div><p class="eyebrow" data-reveal>Veelgestelde vragen</p><h2 class="display-l" data-split>${split("Goed om te *weten*")}</h2></div>
       <div class="faq-list">
@@ -756,7 +830,7 @@ function servicePage(s) {
       </ul>
     </div>
   </section>
-  ${ctaBlock(r)}`;
+  ${ctaFounder(r, "Klaar om je verhaal *in beeld* te zetten?", s.slug)}`;
   return layout({ title: `${s.pageTitle || s.title} | Captain Media`, desc: `${s.short} ${s.pageTitle || s.title} door Captain Media.`, r, current: "diensten", body });
 }
 
