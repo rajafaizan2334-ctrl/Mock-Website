@@ -751,7 +751,39 @@ function servicePage(s) {
       </div>
     </div>
   </section>
+  ${s.showcaseFilms ? `<section class="section svc-showcase films">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow" data-reveal>Recent werk</p><h2 class="display-l" data-split>${split("Aftermovies die we *maakten*")}</h2></div>
+      <div class="films-grid">
+        ${s.showcaseFilms.map((f) => `<div class="film-item" data-reveal><button class="film-frame" type="button" data-play="${esc(f.play)}" data-cursor-label="Afspelen" aria-label="Bekijk ${esc(f.title)} van ${esc(f.client)}">${img(f.img, "", { w: 1400, ratio: 16 / 9, sizes: "(min-width: 900px) 46vw, 94vw" })}<span class="film-play">${play}</span></button><p class="film-cap"><span class="mono">${esc(f.client)}</span><strong>${esc(f.title)}</strong>${f.href ? ` <a class="link-arrow" href="${r}${f.href}">Lees de case ${arrowRight}</a>` : ""}</p></div>`).join("")}
+      </div>
+    </div>
+  </section>` : ""}
   ${s.showcaseReels ? reelsWall(r, { list: s.showcaseReels.map((slug) => reels.find((x) => x[0] === slug)).filter(Boolean), eyebrow: "Recent werk", title: s.showcaseTitle || "Recent *werk*", text: s.showcaseText || "", id: "werk", cls: "svc-showcase" }) : ""}
+  ${
+    s.projects
+      ? `<section class="section projects">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow" data-reveal>Recente projecten</p><h2 class="display-l" data-split>${split(s.projects.length > 1 ? "Websites die we *bouwden*" : "Een webshop die we *bouwden*")}</h2></div>
+      <div class="proj-grid${s.projects.length === 1 ? " proj-grid--one" : ""}">
+        ${s.projects.map((x) => `<a class="proj-card" href="${x.url}" target="_blank" rel="noopener" data-reveal><span class="proj-media">${img(x.img, `Website ${x.name}`, { w: 1400, ratio: 16 / 10, sizes: "(min-width: 900px) 46vw, 94vw" })}</span><span class="proj-info"><span><strong>${esc(x.name)}</strong><small>${esc(x.text)}</small></span><span class="proj-url mono">${esc(x.url.replace(/^https?:\/\//, ""))} ${arrowRight}</span></span></a>`).join("")}
+      </div>
+    </div>
+  </section>`
+      : ""
+  }
+  ${
+    s.gallery
+      ? `<section class="section work">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow" data-reveal>Voorbeelden</p><h2 class="display-l" data-split>${split("Uit eigen *werk*")}</h2></div>
+      <div class="work-grid">
+        ${s.gallery.map((g) => `<figure class="work-item" data-reveal><span class="work-media">${img(g.img, `${g.label} voor ${g.client}`, { w: 1000, sizes: "(min-width: 900px) 31vw, 94vw" })}</span><figcaption><strong>${esc(g.label)}</strong><span>${esc(g.client)}</span></figcaption></figure>`).join("")}
+      </div>
+    </div>
+  </section>`
+      : ""
+  }
   <section class="section svc-intro">
     <div class="wrap svc-intro-grid">
       <p class="eyebrow" data-reveal>${p.no} · ${p.title}</p>
@@ -778,30 +810,6 @@ function servicePage(s) {
       </ul>
     </div>
   </section>
-  ${
-    s.projects
-      ? `<section class="section projects">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow" data-reveal>Recente projecten</p><h2 class="display-l" data-split>${split(s.projects.length > 1 ? "Websites die we *bouwden*" : "Een webshop die we *bouwden*")}</h2></div>
-      <div class="proj-grid${s.projects.length === 1 ? " proj-grid--one" : ""}">
-        ${s.projects.map((x) => `<a class="proj-card" href="${x.url}" target="_blank" rel="noopener" data-reveal><span class="proj-media">${img(x.img, `Website ${x.name}`, { w: 1400, ratio: 16 / 10, sizes: "(min-width: 900px) 46vw, 94vw" })}</span><span class="proj-info"><span><strong>${esc(x.name)}</strong><small>${esc(x.text)}</small></span><span class="proj-url mono">${esc(x.url.replace(/^https?:\/\//, ""))} ${arrowRight}</span></span></a>`).join("")}
-      </div>
-    </div>
-  </section>`
-      : ""
-  }
-  ${
-    s.gallery
-      ? `<section class="section work">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow" data-reveal>Voorbeelden</p><h2 class="display-l" data-split>${split("Uit eigen *werk*")}</h2></div>
-      <div class="work-grid">
-        ${s.gallery.map((g) => `<figure class="work-item" data-reveal><span class="work-media">${img(g.img, `${g.label} voor ${g.client}`, { w: 1000, sizes: "(min-width: 900px) 31vw, 94vw" })}</span><figcaption><strong>${esc(g.label)}</strong><span>${esc(g.client)}</span></figcaption></figure>`).join("")}
-      </div>
-    </div>
-  </section>`
-      : ""
-  }
   ${stepsBlock()}
   ${
     related.length

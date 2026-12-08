@@ -135,6 +135,10 @@ export const services = [
   {
     pillar: "video",
     slug: "aftermovies",
+    showcaseFilms: [
+      { title: "Fish Potato Run 2026", client: "Fish Potato Run", img: "/assets/media/cases/fish-potato-run/still-78.jpg", play: "/assets/media/cases/fish-potato-run/aftermovie.mp4", href: "cases/fish-potato-run-2026.html" },
+      { title: "Inpakdag 2025", client: "LINDA.foundation", img: "/assets/media/cases/linda-foundation/thumb.jpg", play: "https://www.youtube.com/watch?v=Lz-UX2MBkes" },
+    ],
     title: "Aftermovies",
     heading: "After*movies*",
     menu: "Events & festivals",

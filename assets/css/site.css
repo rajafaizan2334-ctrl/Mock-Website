@@ -873,3 +873,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spa
 @media (max-width: 900px) { .case2-step-list.is-cols, .case2-more-grid.is-few { grid-template-columns: 1fr; } .case2-step-list.is-cols figure { max-width: 420px; } }
 
 .cta .cta-title { font-size: clamp(36px, 4.4vw, 64px); max-width: 14ch; margin: 14px 0 20px; }
+
+.films-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); }
+.film-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 14px; }
+.film-cap .mono { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; flex-basis: 100%; }
+.film-cap strong { font-size: 20px; letter-spacing: -0.02em; }
+.film-cap .link-arrow { margin-left: auto; font-size: 14px; }
+@media (max-width: 900px) { .films-grid { grid-template-columns: 1fr; } }
