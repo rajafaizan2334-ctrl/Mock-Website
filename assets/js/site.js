@@ -139,9 +139,11 @@
       video.pause();
       splitIn(title);
     } else {
-      bars[0].style.transformOrigin = "top";
-      bars[1].style.transformOrigin = "bottom";
-      animate(bars, { scaleY: [1, 0] }, { duration: 1.3, ease: [0.76, 0, 0.24, 1], delay: 0.15 });
+      if (bars.length === 2) {
+        bars[0].style.transformOrigin = "top";
+        bars[1].style.transformOrigin = "bottom";
+        animate(bars, { scaleY: [1, 0] }, { duration: 1.3, ease: [0.76, 0, 0.24, 1], delay: 0.15 });
+      }
       animate(extras, { opacity: [0, 1] }, { duration: 0.8, delay: stagger(0.08, { startDelay: 0.9 }) });
       splitIn(title, 0.75);
       animate(fades, { opacity: [0, 1], y: [20, 0] }, { duration: 0.9, ease: EASE, delay: stagger(0.1, { startDelay: 1.25 }) });
@@ -156,6 +158,7 @@
     const tick = (now) => {
       const f = Math.floor(((now - start) / 1000) * 25);
       const s = Math.floor(f / 25);
+      if (!tc) return; // the v3 hero has no timecode
       tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 25)}`;
       raf = requestAnimationFrame(tick);
     };
@@ -445,4 +448,24 @@
     });
     window.addEventListener("pageshow", () => (curtain.style.opacity = "0"));
   }
+})();
+
+/* Concept v3: reels and card videos play their silent preview while visible (loaded lazily) */
+(() => {
+  const vids = document.querySelectorAll("[data-reel-video], [data-autoplay]");
+  if (!vids.length || !("IntersectionObserver" in window)) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) {
+        const lazy = v.querySelectorAll("source[data-src]");
+        if (lazy.length) {
+          lazy.forEach((s) => { s.src = s.dataset.src; s.removeAttribute("data-src"); });
+          v.load();
+        }
+        if (!still) v.play().catch(() => {});
+      } else if (!v.paused) v.pause();
+    });
+  }, { rootMargin: "150px 0px" });
+  vids.forEach((v) => io.observe(v));
 })();

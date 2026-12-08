@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync, copyFileSync, cpSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, pillars, services, cases as allCases, steps } from "./src/data.mjs";
+import { site, pillars, services, cases as allCases, steps, clients, reels, social } from "./src/data.mjs";
 // Only real cases go live; example cases stay in data.mjs (real: false) until replaced.
 const cases = allCases.filter((c) => c.real);
 
@@ -160,20 +160,34 @@ function ctaBlock(r, title = "Klaar voor de *opname?*") {
 }
 
 function footer(r) {
+  const ico = {
+    pin: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>`,
+    mail: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
+    ig: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>`,
+    fb: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6A22 22 0 0 0 14.6 2.5c-2.4 0-4 1.5-4 4.2v1.8H8v3.2h2.6V21H14v-9.3h2.6l.4-3.2Z"/></svg>`,
+    yt: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.3.4-2.5.4-3.8s-.1-2.5-.4-3.8ZM10 15.2V8.8l5.2 3.2Z"/></svg>`,
+  };
   return `
-  <footer class="site-footer">
+  <footer class="site-footer footer-v3">
     <div class="wrap">
       <div class="footer-grid">
-        <div>
+        <div class="footer-brand">
           <img class="footer-logo" src="${r}assets/img/captain-media-logo.png" alt="Captain Media" width="623" height="168" loading="lazy">
-          <p class="muted">${site.tagline}</p>
+          <p><strong>Short form content, aftermovies en websites.</strong> <span class="muted">Voor bedrijven in Urk, Emmeloord en omgeving, en op locatie door heel Nederland.</span></p>
         </div>
         <div>
           <p class="mono">Diensten</p>
-          <ul>${pillars.map((p) => `<li><a href="${r}diensten.html#${p.key}">${p.title}</a></li>`).join("")}</ul>
+          <ul>
+            <li><a href="${r}diensten/short-form-content.html">Short form content</a></li>
+            <li><a href="${r}diensten/aftermovies.html">Aftermovies</a></li>
+            <li><a href="${r}diensten/website-laten-maken.html">Websites</a></li>
+            <li><a href="${r}diensten/webshop-laten-maken.html">Webshops</a></li>
+            <li><a href="${r}diensten.html">Alle diensten</a></li>
+          </ul>
         </div>
         <div>
-          <p class="mono">Pagina's</p>
+          <p class="mono">Captain Media</p>
           <ul>
             <li><a href="${r}cases.html">Cases</a></li>
             <li><a href="${r}over-ons.html">Over ons</a></li>
@@ -182,21 +196,99 @@ function footer(r) {
         </div>
         <div>
           <p class="mono">Contact</p>
-          <ul>
-            <li><a href="mailto:${site.email}">${site.email}</a></li>
-            <li><a href="tel:${site.phoneHref}">${site.phone}</a></li>
-            <li><a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
+          <ul class="footer-contact">
+            <li><span class="fc-ico">${ico.pin}</span><span>Tollebeek<br><span class="muted">Actief in Urk, Emmeloord en omgeving</span></span></li>
+            <li><span class="fc-ico">${ico.phone}</span><a href="tel:${site.phoneHref}">${site.phone}</a></li>
+            <li><span class="fc-ico">${ico.mail}</span><a href="mailto:${site.email}">${site.email}</a></li>
           </ul>
         </div>
       </div>
+      <div class="trustbar">
+        <div><strong>Sinds 2016</strong><span>Eigen bedrijf in beeld en ontwerp</span></div>
+        <div class="trust-logos"><img src="${r}assets/img/logos/gemeente-urk.webp" alt="Gemeente Urk" loading="lazy"><img src="${r}assets/img/logos/linda-foundation.webp" alt="LINDA.foundation" loading="lazy"><span>Vertrouwd door ${clients.length} merken</span></div>
+        <div><strong>Alles onder één dak</strong><span>Video, websites en design</span></div>
+        <div><strong>KvK 71521224</strong><span>Captain Media, Tollebeek</span></div>
+      </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} Captain Media</span>
+        <a href="${r}privacybeleid.html">Privacybeleid</a>
+        <a href="${r}algemene-voorwaarden.html">Algemene voorwaarden</a>
+        <span class="footer-social">
+          <a href="${social.instagram}" target="_blank" rel="noopener" aria-label="Captain Media op Instagram">${ico.ig}</a>
+          <a href="${social.facebook}" target="_blank" rel="noopener" aria-label="Captain Media op Facebook">${ico.fb}</a>
+          <a href="${social.youtube}" target="_blank" rel="noopener" aria-label="Captain Media op YouTube">${ico.yt}</a>
+        </span>
       </div>
     </div>
   </footer>
   <a class="wa-float" href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="Stuur Captain Media een WhatsApp">${waIcon}</a>
   <div class="cursor" data-cursor aria-hidden="true"><span>Bekijk</span></div>
   <div class="curtain" data-curtain aria-hidden="true"></div>`;
+}
+
+function legalPage({ slug, title, eyebrow, intro, sections, draft = false }) {
+  const r = "";
+  const body = `
+  <section class="page-hero legal-hero">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>${eyebrow}</p>
+      <h1 class="display-l" data-split>${split(title)}</h1>
+      <p class="lead" data-reveal>${intro}</p>
+      ${draft ? `<p class="legal-draft" data-reveal>Concept: deze voorwaarden worden nog gecontroleerd en zijn nog niet definitief.</p>` : ""}
+    </div>
+  </section>
+  <section class="section legal">
+    <div class="wrap legal-body">
+      ${sections.map(([h, html]) => `<h2>${h}</h2>${html}`).join("\n      ")}
+      <p class="muted legal-date">Laatst bijgewerkt: december 2026</p>
+    </div>
+  </section>`;
+  return layout({ title: `${plain(title)} | Captain Media`, desc: intro.replace(/<[^>]+>/g, ""), body, bodyClass: "page-legal" });
+}
+
+const company = `<p>Captain Media<br>Tollebeek<br>KvK 71521224 · btw NL002417407B25<br><a href="mailto:info@captain-media.nl">info@captain-media.nl</a> · <a href="tel:+31634018819">+31 6 34 01 88 19</a></p>`;
+
+function privacyPage() {
+  return legalPage({
+    slug: "privacybeleid",
+    title: "Privacy*beleid*",
+    eyebrow: "Privacy",
+    intro: "Hoe Captain Media omgaat met de gegevens die je met ons deelt via deze website.",
+    sections: [
+      ["Wie wij zijn", company],
+      ["Welke gegevens we verwerken", `<ul>
+        <li><strong>Contactformulier:</strong> je naam, e-mailadres, telefoonnummer (als je dat invult) en je bericht. We gebruiken dit alleen om je vraag te beantwoorden en een eventuele offerte te maken.</li>
+        <li><strong>WhatsApp, e-mail en telefoon:</strong> als je ons zo benadert, verwerken we je nummer of e-mailadres en wat je ons stuurt, om je te helpen.</li>
+        <li><strong>Chatassistent:</strong> als je de chat op de website gebruikt, worden je berichten verwerkt om je vraag te beantwoorden. Deel in de chat geen gevoelige gegevens.</li>
+        <li><strong>Technische gegevens:</strong> onze hostingprovider registreert standaard gegevens zoals je IP-adres in serverlogboeken, voor de veiligheid en werking van de website.</li>
+      </ul>`],
+      ["Video's en externe diensten", `<p>Sommige video's worden afgespeeld via YouTube, in de privacyvriendelijke modus (youtube-nocookie.com). YouTube laadt pas als je zelf op afspelen klikt. Lettertypes worden geladen via Google Fonts, waarbij je IP-adres naar Google wordt gestuurd.</p>`],
+      ["Hoe lang we gegevens bewaren", `<p>Berichten en aanvragen bewaren we zolang dat nodig is om je te helpen, en daarna niet langer dan twee jaar. Gegevens die we wettelijk moeten bewaren, zoals facturen, bewaren we zeven jaar.</p>`],
+      ["Delen met anderen", `<p>We verkopen je gegevens nooit. We delen ze alleen met partijen die ons helpen de website en onze dienstverlening te laten werken (zoals hosting en e-mail), en alleen als dat nodig is.</p>`],
+      ["Je rechten", `<p>Je mag altijd vragen welke gegevens we van je hebben, en vragen om ze aan te passen of te verwijderen. Stuur daarvoor een e-mail naar <a href="mailto:info@captain-media.nl">info@captain-media.nl</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>`],
+    ],
+  });
+}
+
+function voorwaardenPage() {
+  return legalPage({
+    slug: "algemene-voorwaarden",
+    title: "Algemene *voorwaarden*",
+    eyebrow: "Voorwaarden",
+    intro: "De afspraken die gelden voor alle offertes en opdrachten van Captain Media.",
+    draft: true,
+    sections: [
+      ["1. Wie wij zijn", company],
+      ["2. Offertes", `<p>Een offerte is 30 dagen geldig, tenzij anders vermeld. Prijzen zijn exclusief btw, tenzij anders vermeld. Een opdracht komt tot stand zodra je de offerte schriftelijk of per e-mail accepteert.</p>`],
+      ["3. Uitvoering", `<p>We voeren de opdracht zo goed mogelijk uit, volgens de afspraken in de offerte. Planning en draaidagen spreken we samen af. Als we voor de opdracht informatie, materiaal of toegang van je nodig hebben, zorg je dat we die op tijd krijgen.</p>`],
+      ["4. Correctierondes en meerwerk", `<p>Bij video en ontwerp is in de prijs een correctieronde inbegrepen, tenzij in de offerte anders staat. Extra correctierondes of wijzigingen buiten de afgesproken opdracht rekenen we als meerwerk, na overleg vooraf.</p>`],
+      ["5. Betaling", `<p>Facturen betaal je binnen 14 dagen na de factuurdatum. Bij grotere opdrachten kunnen we vooraf een deel van het bedrag factureren.</p>`],
+      ["6. Annuleren of verplaatsen", `<p>Wil je een draaidag verplaatsen of een opdracht annuleren, laat het dan zo snel mogelijk weten. Kosten die we al hebben gemaakt, en werk dat al is uitgevoerd, kunnen we in rekening brengen.</p>`],
+      ["7. Gebruiksrecht en auteursrecht", `<p>Na betaling mag je de opgeleverde video's, foto's en ontwerpen gebruiken voor het doel dat in de offerte staat. Het auteursrecht blijft bij Captain Media, tenzij we schriftelijk iets anders afspreken. We mogen het werk laten zien in ons portfolio en op social media, tenzij je aangeeft dat je dat niet wilt.</p>`],
+      ["8. Aansprakelijkheid", `<p>Onze aansprakelijkheid is beperkt tot het bedrag dat je voor de betreffende opdracht hebt betaald. We zijn niet aansprakelijk voor indirecte schade, zoals gemiste omzet.</p>`],
+      ["9. Toepasselijk recht", `<p>Op alle afspraken met Captain Media is Nederlands recht van toepassing.</p>`],
+    ],
+  });
 }
 
 function layout({ title, desc, r = "", current = "", body, bodyClass = "" }) {
@@ -289,126 +381,181 @@ function stepsBlock() {
   </section>`;
 }
 
+function logoRow(r, { cls = "" } = {}) {
+  const items = clients
+    .map(([slug, name]) => `<li><img src="${r}assets/img/logos/${slug}.webp" alt="${esc(name)}" loading="lazy" decoding="async"></li>`)
+    .join("");
+  return `
+  <section class="logos ${cls}" aria-label="Klanten van Captain Media">
+    <div class="wrap logos-head">
+      <p class="mono">Vertrouwd door bedrijven en organisaties in Urk en daarbuiten</p>
+    </div>
+    <div class="logos-track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div>
+  </section>`;
+}
+
+function reelsWall(r) {
+  return `
+  <section class="section reels" id="werk">
+    <div class="wrap reels-head">
+      <div>
+        <p class="eyebrow" data-reveal>Short form content</p>
+        <h2 class="display-l" data-split>${split("Reels die je laten|*stoppen met scrollen*")}</h2>
+      </div>
+      <p class="lead" data-reveal>Een vaste reeks korte video's voor Hartman Seatrade: van de bemanning aan boord tot het moment dat het schip weer te water gaat. Klik op een reel om hem met geluid te bekijken.</p>
+    </div>
+    <div class="reels-track" data-reels>
+      ${reels
+        .map(
+          ([slug, client, title]) => `
+      <button class="reel" type="button" data-play="${r}assets/media/reels/${slug}.mp4" aria-label="Bekijk de reel ${esc(title)} voor ${esc(client)}">
+        <video muted loop playsinline preload="none" poster="${r}assets/media/reels/${slug}.jpg" data-reel-video>
+          <source data-src="${r}assets/media/reels/${slug}-preview.mp4" type="video/mp4">
+        </video>
+        <span class="reel-play">${play}</span>
+        <span class="reel-meta"><span class="mono">${esc(client)}</span><strong>${esc(title)}</strong></span>
+      </button>`
+        )
+        .join("")}
+    </div>
+  </section>`;
+}
+
 function homePage() {
   const r = "";
-  const featured = cases.slice(0, 6);
-  const marquee = services.map((s) => `<span>${esc(s.title)}</span><span class="star">✦</span>`).join("");
-  const intro =
-    "Ik ben Jacob-Wouter Kaptijn, het gezicht achter Captain Media. Sinds 2016 help ik bedrijven om te laten zien wie ze zijn, wat ze doen en wat ze te bieden hebben, met video, fotografie, design en slimme AI-oplossingen.";
+  const fpr = cases.find((c) => c.slug === "fish-potato-run-2026");
+  const dv = cases.find((c) => c.slug === "hartman-seatrade-deo-volente");
+  const quote =
+    "Je spreekt rechtstreeks met mij, van het eerste idee tot de oplevering. Korte lijnen, eerlijk advies en werk dat bij jouw bedrijf past.";
+  const services3 = [
+    {
+      title: "Short form content",
+      text: "Reels, TikToks en Shorts met een sterke hook, ondertiteling en een ritme dat werkt op mobiel. Het liefst in series, zodat je maandenlang content hebt.",
+      href: "diensten/short-form-content.html",
+      media: `<video muted loop playsinline autoplay preload="none" poster="${r}assets/media/reels/polar-rock-meet-the-crew.jpg" data-autoplay><source src="${r}assets/media/reels/polar-rock-meet-the-crew-preview.mp4" type="video/mp4"></video>`,
+      tags: "Reels · TikTok · Shorts · LinkedIn",
+    },
+    {
+      title: "Aftermovies & events",
+      text: "De sfeer van je evenement in een paar minuten. Met camera's langs de route, een drone boven de haven en een montage op het ritme van de muziek.",
+      href: "diensten/aftermovies.html",
+      media: img(fpr.img, "Fish Potato Run in Urk", { w: 900, ratio: 4 / 5, sizes: "(min-width: 900px) 32vw, 92vw" }),
+      tags: "Aftermovies · Events · Drone",
+    },
+    {
+      title: "Websites & webshops",
+      text: "Websites die snel laden, sterk in beeld zijn en bezoekers stap voor stap naar contact leiden. Met je eigen foto en video, en een structuur die Google begrijpt.",
+      href: "diensten/website-laten-maken.html",
+      media: img("/assets/img/webdesign.jpg", "Website ontwerp", { w: 900, ratio: 4 / 5, sizes: "(min-width: 900px) 32vw, 92vw" }),
+      tags: "Websites · Webshops · SEO",
+    },
+  ];
   const body = `
-  <section class="hero" data-hero>
+  <section class="hero hero-v3" data-hero>
     <div class="hero-media">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="${src(site.heroPoster, 1920)}" data-hero-video>
         <source src="${site.heroVideo}" type="video/mp4">
       </video>
     </div>
     <div class="hero-shade"></div>
-    <div class="letterbox top" data-letterbox></div>
-    <div class="letterbox bottom" data-letterbox></div>
-    <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-hud mono" aria-hidden="true">
-      <span class="rec"><span class="rec-dot"></span> REC</span>
-      <span data-timecode>00:00:00:00</span>
-    </div>
     <div class="wrap hero-content">
-      <p class="eyebrow hero-eyebrow">Video / Fotografie / Design</p>
-      <h1 class="display-hero" data-split data-split-now>${split("Sterk in *beeld.*|Scherp in *ontwerp.*")}</h1>
+      <p class="eyebrow hero-eyebrow">Short form content · Websites · Urk e.o.</p>
+      <h1 class="display-hero" data-split data-split-now>${split("Content die *opvalt.*|Websites die *werken.*")}</h1>
       <div class="hero-bottom">
-        <p class="lead hero-lead" data-hero-fade>We maken films, foto's en ontwerp met een cinematische blik, voor merken die gezien willen worden.</p>
+        <p class="lead hero-lead" data-hero-fade>Reels, aftermovies en websites voor bedrijven in Urk, Emmeloord en omgeving. Gemaakt om gezien te worden.</p>
         <div class="hero-actions" data-hero-fade>
-          <a class="btn btn-light" href="cases.html">Bekijk ons werk ${arrow}</a>
-          <button class="btn btn-ghost" type="button" data-play="${site.heroVideo}"><span class="play-dot">${play}</span> Showreel</button>
+          <a class="btn btn-accent" href="contact.html">Plan een kennismaking ${arrow}</a>
+          <a class="btn btn-ghost" href="#werk">Bekijk ons werk</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section intro">
-    <div class="wrap intro-grid">
-      <figure class="intro-photo" data-reveal>
-        ${img(site.ownerPhoto, site.owner, { w: 900, ratio: 4 / 5, sizes: "(min-width: 900px) 34vw, 90vw" })}
-        <figcaption><strong>${esc(site.owner)}</strong><span>Oprichter Captain Media</span></figcaption>
-      </figure>
-      <div class="intro-copy">
-        <p class="eyebrow" data-reveal>Over Captain Media</p>
-        <h2 class="display-m" data-split>${split("Goed werk begint met|*goed contact.*")}</h2>
-        <p class="lead" data-reveal>${esc(intro)}</p>
-        <p data-reveal>Je spreekt rechtstreeks met mij, van het eerste idee tot de oplevering. Korte lijnen, eerlijk advies en werk dat bij jouw bedrijf past.</p>
-        <a class="link-arrow" href="over-ons.html" data-reveal>Meer over mij ${arrowRight}</a>
+      <div class="hero-trust" data-hero-fade>
+        <span class="mono">Vertrouwd door</span>
+        <img src="${r}assets/img/logos/gemeente-urk.webp" alt="Gemeente Urk">
+        <img src="${r}assets/img/logos/linda-foundation.webp" alt="LINDA.foundation">
+        <img src="${r}assets/img/logos/hartman-seatrade.webp" alt="Hartman Seatrade">
       </div>
     </div>
   </section>
 
-  <section class="section disciplines">
+  ${logoRow(r)}
+
+  <section class="section svc3">
     <div class="wrap">
-      <div class="section-head center-head">
-        <p class="eyebrow" data-reveal>Wat we doen</p>
-        <h2 class="display-m" data-split>${split("Meer dan|alleen *beeld.*")}</h2>
-        <p class="lead" data-reveal>Van video en fotografie tot design en AI, alles onder één dak.</p>
+      <div class="section-head svc3-head">
+        <div>
+          <p class="eyebrow" data-reveal>Wat we doen</p>
+          <h2 class="display-l" data-split>${split("Video en web,|*onder één dak*")}</h2>
+        </div>
+        <p class="lead" data-reveal>Eén team voor je content en je website. Zo ziet alles er hetzelfde uit, van Reel tot homepage.</p>
       </div>
-      <div class="disc-cards">
-        ${pillars
+      <div class="svc3-grid">
+        ${services3
           .map(
-            (p) => `
-        <a class="disc-card" href="diensten.html#${p.key}" data-reveal>
-          <div class="disc-card-media">${img(p.img, "", { w: 700, ratio: 4 / 3, sizes: "(min-width: 1100px) 24vw, (min-width: 640px) 46vw, 92vw" })}</div>
-          <div class="disc-card-body">
-            <span class="mono disc-no">${p.no}</span>
-            <h3>${p.title}</h3>
-            <span class="disc-card-tags">${services
-              .filter((s) => s.pillar === p.key)
-              .map((s) => esc(s.title))
-              .join(" · ")}</span>
+            (s, i) => `
+        <a class="svc3-card" href="${r}${s.href}" data-reveal>
+          <div class="svc3-media">${s.media}</div>
+          <div class="svc3-body">
+            <span class="mono">0${i + 1}</span>
+            <h3>${s.title}</h3>
+            <p>${s.text}</p>
+            <span class="svc3-tags">${s.tags}</span>
+            <span class="svc3-link">Meer over ${s.title.toLowerCase()} ${arrowRight}</span>
           </div>
         </a>`
           )
           .join("")}
       </div>
-      <div class="disc-more" data-reveal><a class="link-arrow" href="diensten.html">Alle diensten ${arrowRight}</a></div>
+      <p class="svc3-more" data-reveal>Ook: <a href="${r}diensten.html#fotografie">fotografie</a>, <a href="${r}diensten/grafisch-ontwerp.html">grafisch ontwerp</a>, <a href="${r}diensten/drukwerk.html">drukwerk</a> en <a href="${r}diensten.html#ai">AI-assistenten</a>. <a class="link-arrow" href="${r}diensten.html">Alle diensten ${arrowRight}</a></p>
     </div>
   </section>
 
-  <section class="hscroll" data-hscroll>
-    <div class="hscroll-sticky">
-      <div class="wrap hscroll-head">
-        <div>
-          <p class="eyebrow">Uitgelicht werk</p>
-          <h2 class="display-l" data-split>${split("Cases die *spreken*")}</h2>
+  ${reelsWall(r)}
+
+  <section class="section featured">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Uitgelicht werk</p>
+        <h2 class="display-l" data-split>${split("Projecten waar we|*trots op zijn*")}</h2>
+      </div>
+      <div class="featured-grid">
+        <button class="feat-main" type="button" data-play="https://www.youtube.com/watch?v=Lz-UX2MBkes" data-reveal aria-label="Bekijk de aftermovie LINDA.foundation Inpakdag 2025">
+          <span class="feat-media">${img("/assets/media/cases/linda-foundation/thumb.jpg", "LINDA.foundation Inpakdag 2025", { w: 1280, ratio: 16 / 9, sizes: "(min-width: 900px) 62vw, 92vw" })}<span class="play-big">${play}</span></span>
+          <span class="feat-meta"><span class="mono">Aftermovie · LINDA.foundation</span><strong>Inpakdag 2025</strong><span class="muted">Een aftermovie van de inpakdag van LINDA.foundation, gepubliceerd op hun eigen kanaal.</span></span>
+        </button>
+        <div class="feat-side">
+          ${caseCard(dv, r, { cls: "case-compact", sizes: "(min-width: 900px) 30vw, 92vw" })}
+          ${caseCard(fpr, r, { cls: "case-compact", sizes: "(min-width: 900px) 30vw, 92vw" })}
         </div>
-        <div class="hscroll-progress" aria-hidden="true"><span data-hscroll-bar></span></div>
       </div>
-      <div class="hscroll-track" data-hscroll-track>
-        ${featured.map((c) => caseCard(c, r, { cls: "case-wide", sizes: "(min-width: 900px) 34vw, 80vw" })).join("")}
-        <a class="case-more" href="cases.html"><span>Alle cases</span> ${arrow}</a>
-      </div>
+      <div class="disc-more" data-reveal><a class="link-arrow" href="${r}cases.html">Alle cases ${arrowRight}</a></div>
     </div>
-  </section>
-
-  <section class="marquee" aria-label="Onze diensten">
-    <div class="marquee-track"><div>${marquee}</div><div aria-hidden="true">${marquee}</div></div>
   </section>
 
   ${stepsBlock()}
 
-  <section class="section why">
-    <div class="wrap why-grid">
-      <div class="why-media" data-parallax>${img("1485846234645-a62644f84728", "Klapbord op een filmset", { w: 1400, ratio: 4 / 5, sizes: "(min-width: 900px) 45vw, 90vw" })}</div>
+  <section class="section founder">
+    <div class="wrap founder-grid">
+      <figure class="founder-photo" data-reveal>
+        ${img(site.ownerPhoto, site.owner, { w: 900, ratio: 4 / 5, sizes: "(min-width: 900px) 36vw, 90vw" })}
+      </figure>
       <div>
-        <p class="eyebrow" data-reveal>Waarom Captain Media</p>
-        <h2 class="display-l" data-split>${split("Eén team, *één stijl*")}</h2>
-        <ul class="why-list">
-          <li data-reveal><h3>Alles onder één dak</h3><p>Video, fotografie en design door hetzelfde team. Daardoor ziet je campagne er overal hetzelfde uit, van poster tot Reel.</p></li>
-          <li data-reveal><h3>Cinematisch, niet standaard</h3><p>We denken als filmmakers: in licht, ritme en verhaal. Ook een productfoto of flyer krijgt die aandacht.</p></li>
-          <li data-reveal><h3>Kort en duidelijk</h3><p>Eén aanspreekpunt, een vaste prijs vooraf en korte lijnen. Bellen of appen mag altijd.</p></li>
-        </ul>
+        <p class="eyebrow" data-reveal>Over Captain Media</p>
+        <blockquote class="founder-quote" data-reveal>“${esc(quote)}”</blockquote>
+        <p class="founder-name" data-reveal><strong>${esc(site.owner)}</strong><span class="muted">Oprichter Captain Media</span></p>
+        <dl class="founder-facts" data-reveal>
+          <div><dt>Sinds 2016</dt><dd>eigen bedrijf in beeld en ontwerp</dd></div>
+          <div><dt>${clients.length} merken</dt><dd>gingen je al voor, van Urk tot landelijk</dd></div>
+          <div><dt>1 aanspreekpunt</dt><dd>van idee tot oplevering</dd></div>
+        </dl>
+        <a class="link-arrow" href="${r}over-ons.html" data-reveal>Meer over Captain Media ${arrowRight}</a>
       </div>
     </div>
   </section>
 
-  ${ctaBlock(r)}`;
+  ${ctaBlock(r, "Klaar om *gezien* te worden?")}`;
   return layout({
-    title: "Captain Media | Video, fotografie, design & AI",
-    desc: "Captain Media maakt cinematische video, fotografie en grafisch ontwerp, en helpt bedrijven slimmer werken met AI. Sterk in beeld. Scherp in ontwerp.",
+    title: "Captain Media | Short form content, aftermovies en websites in Urk",
+    desc: "Captain Media maakt reels, aftermovies en websites voor bedrijven in Urk, Emmeloord en omgeving. Vertrouwd door Gemeente Urk, LINDA.foundation en Hartman Seatrade.",
     body,
     bodyClass: "page-home",
   });
@@ -723,6 +870,8 @@ write("diensten.html", dienstenPage());
 services.forEach((s) => write(`diensten/${s.slug}.html`, servicePage(s)));
 write("over-ons.html", overPage());
 write("contact.html", contactPage());
+write("privacybeleid.html", privacyPage());
+write("algemene-voorwaarden.html", voorwaardenPage());
 write("webflow-cms-cases.csv", cmsCsv());
 mkdirSync(join(ROOT, "assets/vendor"), { recursive: true });
 copyFileSync(join(ROOT, "node_modules/motion/dist/motion.js"), join(ROOT, "assets/vendor/motion.js"));
@@ -732,7 +881,7 @@ console.log(`Built ${4 + cases.length + services.length + 1} pages.`);
 if (process.argv.includes("--public")) {
   const out = join(ROOT, "public");
   rmSync(out, { recursive: true, force: true });
-  const entries = ["index.html", "cases.html", "diensten.html", "over-ons.html", "contact.html", "contact-verzenden.php", "cases", "diensten", "assets"];
+  const entries = ["index.html", "cases.html", "diensten.html", "over-ons.html", "contact.html", "privacybeleid.html", "algemene-voorwaarden.html", "contact-verzenden.php", "cases", "diensten", "assets"];
   for (const e of entries) cpSync(join(ROOT, e), join(out, e), { recursive: true });
   console.log("Copied site to public/ for deployment.");
 }

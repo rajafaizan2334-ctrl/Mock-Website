@@ -576,3 +576,39 @@ export const steps = [
   ["Opname", "Op de productiedag zijn we er met de juiste crew en apparatuur. Wij regelen het, jij hoeft alleen jezelf te zijn."],
   ["Oplevering", "Montage, nabewerking en ontwerp, met twee feedbackrondes. Je krijgt alle formaten die je nodig hebt."],
 ];
+
+// Client logos for the logo row (white versions in /assets/img/logos). Order = importance (Jacob, 8 Dec 2026).
+export const clients = [
+  ["gemeente-urk", "Gemeente Urk"],
+  ["linda-foundation", "LINDA.foundation"],
+  ["hartman-seatrade", "Hartman Seatrade"],
+  ["sv-urk", "SV Urk"],
+  ["ten-napel", "Ten Napel Kraanverhuur & Transport"],
+  ["jonkers", "Jonkers Bouwmetaal"],
+  ["de-flux", "De Flux Scheepsbetimmering"],
+  ["tn-containers", "TN Containers"],
+  ["vlak-en-strak", "Vlak en Strak Stukadoorsbedrijf"],
+  ["bos-machinebouw", "Bos Machinebouw"],
+  ["bosmeats", "Bosmeats"],
+  ["vee-zee-poultry", "Vee&Zee Poultry"],
+  ["vee-zee", "Vee&Zee Meat & Fish Products"],
+  ["ten-napel-verhuur", "Ten Napel Verhuur"],
+];
+
+// Short-form reels (Hartman Seatrade). Files in /assets/media/reels: <slug>.mp4 (full), <slug>-preview.mp4 (7 s loop), <slug>.jpg (poster).
+export const reels = [
+  ["polar-rock-meet-the-crew", "Hartman Seatrade", "Polar Rock: Meet the crew"],
+  ["polar-rock-fitness-club", "Hartman Seatrade", "Polar Rock: Fitness Club"],
+  ["deo-volente-kranen", "Hartman Seatrade", "Deo Volente: Kranen"],
+  ["polar-rock-zonnebrillen", "Hartman Seatrade", "Polar Rock: Zonnebrillen"],
+  ["deo-volente-onderkant-schip", "Hartman Seatrade", "Deo Volente: Onderkant schip"],
+  ["polar-rock-vakantie", "Hartman Seatrade", "Polar Rock: Vakantie"],
+  ["deo-volente-terug-in-het-water", "Hartman Seatrade", "Deo Volente: Terug in het water"],
+  ["deo-volente-werkzaamheden", "Hartman Seatrade", "Deo Volente: Werkzaamheden"],
+];
+
+export const social = {
+  instagram: "https://www.instagram.com/captain_media_/",
+  facebook: "https://www.facebook.com/captainmediaurk",
+  youtube: "https://www.youtube.com/@captainmedia7269",
+};
