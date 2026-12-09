@@ -358,7 +358,7 @@ function caseCard(c, r, { cls = "", sizes = "(min-width: 900px) 33vw, 90vw" } = 
   return `
         <article class="case-card ${cls}" data-category="${c.category}" data-tilt>
           <a href="${r}cases/${c.slug}.html" data-cursor-label="Bekijk">
-            <div class="case-media">${img(c.img, `${c.client}: ${plain(c.title)}`, { w: 1200, ratio: 4 / 5, sizes })}</div>
+            <div class="case-media${c.cardImg ? " is-shot" : ""}">${img(c.cardImg || c.img, `${c.client}: ${plain(c.title)}`, { w: 1200, ratio: 4 / 5, sizes })}</div>
             <div class="case-meta">
               <span class="mono">${p.title} · ${c.year}</span>
               <h3>${rich(c.title)}</h3>
@@ -585,7 +585,7 @@ function homePage() {
 }
 
 function casesPage() {
-  const r = "";
+  const r = "../";
   const count = (k) => cases.filter((c) => c.category === k).length;
   const body = `
   ${pageHero({ eyebrow: "Cases", image: "/assets/media/cases/fish-potato-run/still-102.jpg", title: "Werk waar we *trots* op zijn", text: "Een selectie van onze producties in video, fotografie en design. Elk project begint met een verhaal en eindigt met beelden die werken.", r })}
@@ -601,7 +601,7 @@ function casesPage() {
     </div>
   </section>
   ${ctaBlock(r, "Jouw project *hier?*")}`;
-  return layout({ title: "Cases | Captain Media", desc: "Bekijk de video-, fotografie- en designprojecten van Captain Media.", current: "cases", body });
+  return layout({ title: "Cases | Captain Media", desc: "Bekijk de video-, fotografie- en designprojecten van Captain Media.", r, current: "cases", body });
 }
 
 function casePage(c, i) {
@@ -708,7 +708,7 @@ function casePage(c, i) {
 }
 
 function dienstenPage() {
-  const r = "";
+  const r = "../";
   const body = `
   ${pageHero({ eyebrow: "Diensten", title: "Video, foto, design|*en AI*", text: "Veertien diensten, één team. Kies wat je nodig hebt, of combineer disciplines: van een campagne die overal hetzelfde voelt tot AI die je klanten 24/7 helpt.", r })}
   ${pillars
@@ -733,7 +733,7 @@ function dienstenPage() {
     )
     .join("")}
   ${ctaBlock(r)}`;
-  return layout({ title: "Diensten | Captain Media", desc: "Bedrijfsfilms, short form content, wervingsvideo's, aftermovies, fotografie, grafisch ontwerp en AI-oplossingen zoals chatbots en automatiseringen door Captain Media.", current: "diensten", body });
+  return layout({ title: "Diensten | Captain Media", desc: "Bedrijfsfilms, short form content, wervingsvideo's, aftermovies, fotografie, grafisch ontwerp en AI-oplossingen zoals chatbots en automatiseringen door Captain Media.", r, current: "diensten", body });
 }
 
 function servicePage(s) {
@@ -938,19 +938,33 @@ function cmsCsv() {
   return [cols.map(q).join(","), ...rows].join("\n") + "\n";
 }
 
+// Clean URLs: internal links without ".html" (the server maps /cases to cases.html) plus a canonical tag per page.
+const cleanPath = (rel) => rel.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+function cleanLinks(html, rel) {
+  html = html.replace(/href="(?!https?:|mailto:|tel:|#|\/\/)([^"]*?)\.html([?#][^"]*)?"/g, (m, path, rest = "") => {
+    let p = path.replace(/(^|\/)index$/, "$1");
+    p = p.replace(/(^|\/)(cases|diensten)$/, "$1$2/");
+    if (p === "") p = "./";
+    return `href="${p}${rest}"`;
+  });
+  if (rel.endsWith(".html") && !html.includes('rel="canonical"')) {
+    html = html.replace("</title>", `</title>\n  <link rel="canonical" href="https://captain-media.nl/${cleanPath(rel)}">`);
+  }
+  return html;
+}
 function write(rel, content) {
   const file = join(ROOT, rel);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, content);
+  writeFileSync(file, rel.endsWith(".html") ? cleanLinks(content, rel) : content);
 }
 
 if (existsSync(join(ROOT, "cases"))) rmSync(join(ROOT, "cases"), { recursive: true });
 if (existsSync(join(ROOT, "diensten"))) rmSync(join(ROOT, "diensten"), { recursive: true });
 
 write("index.html", homePage());
-write("cases.html", casesPage());
+write("cases/index.html", casesPage());
 cases.forEach((c, i) => write(`cases/${c.slug}.html`, casePage(c, i)));
-write("diensten.html", dienstenPage());
+write("diensten/index.html", dienstenPage());
 services.forEach((s) => write(`diensten/${s.slug}.html`, servicePage(s)));
 write("over-ons.html", overPage());
 write("contact.html", contactPage());
@@ -965,10 +979,10 @@ console.log(`Built ${4 + cases.length + services.length + 1} pages.`);
 if (process.argv.includes("--public")) {
   const out = join(ROOT, "public");
   rmSync(out, { recursive: true, force: true });
-  const entries = ["index.html", "cases.html", "diensten.html", "over-ons.html", "contact.html", "privacybeleid.html", "algemene-voorwaarden.html", "contact-verzenden.php", "cases", "diensten", "assets"];
+  const entries = ["index.html", "over-ons.html", "contact.html", "privacybeleid.html", "algemene-voorwaarden.html", "contact-verzenden.php", "cases", "diensten", "assets"];
   for (const e of entries) cpSync(join(ROOT, e), join(out, e), { recursive: true });
   const day = new Date().toISOString().slice(0, 10);
-  const urls = ["", "cases.html", "diensten.html", "over-ons.html", "contact.html", ...cases.map((c) => `cases/${c.slug}.html`), ...services.map((s) => `diensten/${s.slug}.html`), "privacybeleid.html"];
+  const urls = ["", "cases/", "diensten/", "over-ons", "contact", ...cases.map((c) => `cases/${c.slug}`), ...services.map((s) => `diensten/${s.slug}`), "privacybeleid"];
   writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>https://captain-media.nl/${u}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   console.log("Copied site to public/ for deployment.");
 }

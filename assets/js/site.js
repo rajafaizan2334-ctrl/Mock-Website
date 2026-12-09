@@ -442,7 +442,7 @@
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.protocol.indexOf("http") !== 0 && url.protocol !== "file:") return;
       if (url.pathname === location.pathname && url.hash) return;
-      if (!/\.html$|\/$/.test(url.pathname)) return;
+      if (/\.(?!html$)[a-z0-9]{2,5}$/i.test(url.pathname)) return;
       e.preventDefault();
       animate(curtain, { opacity: [0, 1] }, { duration: 0.3, ease: "easeOut" }).then(() => (location.href = a.href));
     });

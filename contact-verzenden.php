@@ -17,13 +17,13 @@ function done(bool $ok, string $msg, bool $json): void {
         http_response_code($ok ? 200 : 400);
         echo json_encode(['ok' => $ok, 'message' => $msg]);
     } else {
-        header('Location: contact.html' . ($ok ? '?verzonden=1' : '?fout=1'), true, 303);
+        header('Location: /contact' . ($ok ? '?verzonden=1' : '?fout=1'), true, 303);
     }
     exit;
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    header('Location: contact.html', true, 303);
+    header('Location: /contact', true, 303);
     exit;
 }
 

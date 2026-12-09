@@ -897,3 +897,5 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spa
 .mega2-more ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .mega2-more a { font-size: 14px; color: var(--fg); opacity: 0.85; }
 .mega2-more a:hover { opacity: 1; color: var(--accent); }
+
+.case-media.is-shot img { object-position: top center; }
