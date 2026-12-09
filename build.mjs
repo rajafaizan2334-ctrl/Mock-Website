@@ -353,12 +353,27 @@ ${footer(r)}
 `;
 }
 
+function caseTile(c, r) {
+  const tags = c.tags || c.services.map((x) => serviceBy(x).title);
+  return `
+        <article class="case-card case-tile" data-category="${c.category}" data-reveal>
+          <a href="${r}cases/${c.slug}.html" data-cursor-label="Bekijk">
+            <div class="tile-media">
+              ${img(c.thumb || c.img, `${c.client}: ${plain(c.title)}`, { w: 1400, ratio: 3 / 2, sizes: "(min-width: 900px) 46vw, 94vw" })}
+              <ul class="tile-tags">${tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            </div>
+            <h3 class="tile-title">${rich(c.title)}</h3>
+            <span class="tile-client">${esc(c.client)} · ${c.year}</span>
+          </a>
+        </article>`;
+}
+
 function caseCard(c, r, { cls = "", sizes = "(min-width: 900px) 33vw, 90vw" } = {}) {
   const p = pillarOf(c.category);
   return `
         <article class="case-card ${cls}" data-category="${c.category}" data-tilt>
           <a href="${r}cases/${c.slug}.html" data-cursor-label="Bekijk">
-            <div class="case-media${c.cardImg ? " is-shot" : ""}">${img(c.cardImg || c.img, `${c.client}: ${plain(c.title)}`, { w: 1200, ratio: 4 / 5, sizes })}</div>
+            <div class="case-media${!c.thumb && c.cardImg ? " is-shot" : ""}">${img(c.thumb || c.cardImg || c.img, `${c.client}: ${plain(c.title)}`, { w: 1200, ratio: 4 / 5, sizes })}</div>
             <div class="case-meta">
               <span class="mono">${p.title} · ${c.year}</span>
               <h3>${rich(c.title)}</h3>
@@ -589,14 +604,14 @@ function casesPage() {
   const count = (k) => cases.filter((c) => c.category === k).length;
   const body = `
   ${pageHero({ eyebrow: "Cases", image: "/assets/media/cases/fish-potato-run/still-102.jpg", title: "Werk waar we *trots* op zijn", text: "Een selectie van onze producties in video, fotografie en design. Elk project begint met een verhaal en eindigt met beelden die werken.", r })}
-  <section class="section cases-index">
+  <section class="section light cases-index">
     <div class="wrap">
       <div class="filters" role="group" aria-label="Filter cases" data-filters>
         <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Alles <sup>${cases.length}</sup></button>
         ${pillars.filter((p) => count(p.key)).map((p) => `<button type="button" class="filter" data-filter="${p.key}" aria-pressed="false">${p.title} <sup>${count(p.key)}</sup></button>`).join("")}
       </div>
-      <div class="cases-grid" data-cases-grid>
-        ${cases.map((c) => caseCard(c, r)).join("")}
+      <div class="case-tiles" data-cases-grid>
+        ${cases.map((c) => caseTile(c, r)).join("")}
       </div>
     </div>
   </section>
@@ -692,15 +707,10 @@ function casePage(c, i) {
     </div>
   </section>
   ${others.length ? `
-  <section class="section case2-more">
+  <section class="section light case2-more">
     <div class="wrap">
       <div class="case2-head case2-head-row"><div><p class="eyebrow" data-reveal>Meer werk</p><h2 class="display-l" data-split>${split("Meer *cases*")}</h2></div><a class="link-arrow" href="${r}cases.html">Bekijk alle cases ${arrow}</a></div>
-      <div class="case2-more-grid${others.length < 3 ? " is-few" : ""}">${others.slice(0, 3).map((o) => caseCard(o, r)).join("")}${others.length < 3 ? `
-        <a class="case2-more-all" href="${r}cases.html" data-reveal>
-          <span class="mono">Ook gewerkt voor</span>
-          <strong>${clients.slice(0, 6).map(([, name]) => esc(name)).join(", ")} en meer.</strong>
-          <span class="link-arrow">Bekijk al ons werk ${arrow}</span>
-        </a>` : ""}</div>
+      <div class="case-tiles">${others.slice(0, 2).map((o) => caseTile(o, r)).join("")}</div>
     </div>
   </section>` : ""}
   ${ctaFounder(r, "Ook zo'n project *voor jouw bedrijf?*", c.services[0])}`;

@@ -899,3 +899,15 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spa
 .mega2-more a:hover { opacity: 1; color: var(--accent); }
 
 .case-media.is-shot img { object-position: top center; }
+
+/* ===== v3.2: cases as photo tiles with labels (light) ===== */
+.case-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3.5vw, 56px) clamp(20px, 2.4vw, 36px); }
+.case-tile > a { display: block; }
+.tile-media { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 2; background: var(--bg-3); }
+.tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.case-tile > a:hover .tile-media img { transform: scale(1.04); }
+.tile-tags { position: absolute; left: 16px; top: 16px; right: 16px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.tile-tags li { font-size: 12px; font-weight: 600; color: #fff; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.75); border-radius: 999px; background: rgba(11, 11, 11, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tile-title { font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.03em; line-height: 1.12; margin: 18px 0 6px; }
+.tile-client { color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) { .case-tiles { grid-template-columns: 1fr; } }

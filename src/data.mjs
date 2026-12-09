@@ -452,6 +452,8 @@ export const services = [
 export const cases = [
   {
     slug: "fish-potato-run-2026",
+    thumb: "/assets/media/cases/thumbs/fish-potato-run-2026.jpg",
+    tags: ["Aftermovie", "Drone", "Montage"],
     title: "Fish Potato Run: *Urk in beweging*",
     client: "Fish Potato Run",
     category: "video",
@@ -483,6 +485,8 @@ export const cases = [
   },
   {
     slug: "hartman-seatrade-deo-volente",
+    thumb: "/assets/media/cases/thumbs/hartman-seatrade-deo-volente.jpg",
+    tags: ["Short form content", "Reels", "Drone"],
     title: "Deo Volente: *terug in het water*",
     client: "Hartman Seatrade",
     category: "video",
@@ -517,6 +521,8 @@ export const cases = [
   },
   {
     slug: "vee-zee-poultry-website-seo",
+    thumb: "/assets/media/cases/thumbs/vee-zee-poultry-website-seo.jpg",
+    tags: ["Webdesign", "SEO", "Verpakking"],
     cardImg: "/assets/media/cases/vee-zee-poultry/mobiel.jpg",
     title: "Vee&Zee Poultry: *van website tot vindbaar*",
     client: "Vee&Zee Poultry",
@@ -549,6 +555,8 @@ export const cases = [
   },
   {
     slug: "ten-napel-verhuur-website",
+    thumb: "/assets/media/cases/thumbs/ten-napel-verhuur-website.jpg",
+    tags: ["Webdesign", "WordPress", "Huisstijl"],
     cardImg: "/assets/media/cases/ten-napel-verhuur/mobiel.jpg",
     title: "Ten Napel Verhuur: *huren in een paar klikken*",
     client: "Ten Napel Verhuur",
@@ -580,6 +588,8 @@ export const cases = [
   },
   {
     slug: "kj-coenen-website",
+    thumb: "/assets/media/cases/thumbs/kj-coenen-website.jpg",
+    tags: ["Webdesign", "Animaties"],
     cardImg: "/assets/media/cases/kj-coenen/mobiel.jpg",
     title: "K.J. Coenen & Zn: *80 jaar vakmanschap online*",
     client: "K.J. Coenen & Zn",
@@ -611,6 +621,8 @@ export const cases = [
   },
   {
     slug: "vlak-en-strak-website",
+    thumb: "/assets/media/cases/thumbs/vlak-en-strak-website.jpg",
+    tags: ["Webdesign", "Logo"],
     cardImg: "/assets/media/cases/vlak-en-strak/mobiel.jpg",
     title: "Vlak en Strak: *strak werk, strakke website*",
     client: "Vlak en Strak",
@@ -642,6 +654,8 @@ export const cases = [
   },
   {
     slug: "bosmeats-webshop",
+    thumb: "/assets/media/cases/thumbs/bosmeats-webshop.jpg",
+    tags: ["Webshop", "WooCommerce", "Mollie"],
     cardImg: "/assets/media/cases/bosmeats/mobiel.jpg",
     title: "Bosmeats: *premium vlees, online besteld*",
     client: "Bosmeats",
