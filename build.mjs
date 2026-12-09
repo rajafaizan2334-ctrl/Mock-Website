@@ -353,10 +353,20 @@ ${footer(r)}
 `;
 }
 
+const CASE_FILTERS = [
+  ["short-form-content", "Short form content"],
+  ["aftermovies", "Aftermovies"],
+  ["website-laten-maken", "Websites"],
+  ["webshop-laten-maken", "Webshops"],
+  ["seo", "SEO"],
+  ["grafisch-ontwerp", "Grafisch ontwerp"],
+];
+const filterKeys = (c) => [...c.services, ...((c.tags || []).includes("SEO") ? ["seo"] : [])];
+
 function caseTile(c, r) {
   const tags = c.tags || c.services.map((x) => serviceBy(x).title);
   return `
-        <article class="case-card case-tile" data-category="${c.category}" data-reveal>
+        <article class="case-card case-tile" data-category="${c.category}" data-filters="${filterKeys(c).join(" ")}" data-reveal>
           <a href="${r}cases/${c.slug}.html" data-cursor-label="Bekijk">
             <div class="tile-media">
               ${img(c.thumb || c.img, `${c.client}: ${plain(c.title)}`, { w: 1400, ratio: 3 / 2, sizes: "(min-width: 900px) 46vw, 94vw" })}
@@ -606,9 +616,12 @@ function casesPage() {
   ${pageHero({ eyebrow: "Cases", image: "/assets/media/cases/fish-potato-run/still-102.jpg", title: "Werk waar we *trots* op zijn", text: "Een selectie van onze producties in video, fotografie en design. Elk project begint met een verhaal en eindigt met beelden die werken.", r })}
   <section class="section light cases-index">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter cases" data-filters>
-        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Alles <sup>${cases.length}</sup></button>
-        ${pillars.filter((p) => count(p.key)).map((p) => `<button type="button" class="filter" data-filter="${p.key}" aria-pressed="false">${p.title} <sup>${count(p.key)}</sup></button>`).join("")}
+      <div class="filters filters2" role="group" aria-label="Filter op dienst" data-filters>
+        <span class="filters-label mono">Filter op dienst</span>
+        <div class="filters-row">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Alles <span class="filter-n">${cases.length}</span></button>
+          ${CASE_FILTERS.map(([k, label]) => [k, label, cases.filter((c) => filterKeys(c).includes(k)).length]).filter(([, , n]) => n).map(([k, label, n]) => `<button type="button" class="filter" data-filter="${k}" aria-pressed="false">${label} <span class="filter-n">${n}</span></button>`).join("")}
+        </div>
       </div>
       <div class="case-tiles" data-cases-grid>
         ${cases.map((c) => caseTile(c, r)).join("")}

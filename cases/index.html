@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="../assets/css/site.css?v=9d417a75">
+  <link rel="stylesheet" href="../assets/css/site.css?v=e93c9ec7">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="">
@@ -79,13 +79,16 @@
   </section>
   <section class="section light cases-index">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter cases" data-filters>
-        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Alles <sup>7</sup></button>
-        <button type="button" class="filter" data-filter="video" aria-pressed="false">Video <sup>2</sup></button><button type="button" class="filter" data-filter="design" aria-pressed="false">Design <sup>5</sup></button>
+      <div class="filters filters2" role="group" aria-label="Filter op dienst" data-filters>
+        <span class="filters-label mono">Filter op dienst</span>
+        <div class="filters-row">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Alles <span class="filter-n">7</span></button>
+          <button type="button" class="filter" data-filter="short-form-content" aria-pressed="false">Short form content <span class="filter-n">1</span></button><button type="button" class="filter" data-filter="aftermovies" aria-pressed="false">Aftermovies <span class="filter-n">1</span></button><button type="button" class="filter" data-filter="website-laten-maken" aria-pressed="false">Websites <span class="filter-n">4</span></button><button type="button" class="filter" data-filter="webshop-laten-maken" aria-pressed="false">Webshops <span class="filter-n">1</span></button><button type="button" class="filter" data-filter="seo" aria-pressed="false">SEO <span class="filter-n">1</span></button><button type="button" class="filter" data-filter="grafisch-ontwerp" aria-pressed="false">Grafisch ontwerp <span class="filter-n">2</span></button>
+        </div>
       </div>
       <div class="case-tiles" data-cases-grid>
         
-        <article class="case-card case-tile" data-category="video" data-reveal>
+        <article class="case-card case-tile" data-category="video" data-filters="aftermovies" data-reveal>
           <a href="../cases/fish-potato-run-2026" data-cursor-label="Bekijk">
             <div class="tile-media">
               <img class="" src="/assets/media/cases/thumbs/fish-potato-run-2026.jpg" alt="Fish Potato Run: Fish Potato Run: Urk in beweging" loading="lazy" decoding="async" width="1400" height="933" style="aspect-ratio:1.5;object-fit:cover">
@@ -95,7 +98,7 @@
             <span class="tile-client">Fish Potato Run · 2026</span>
           </a>
         </article>
-        <article class="case-card case-tile" data-category="video" data-reveal>
+        <article class="case-card case-tile" data-category="video" data-filters="short-form-content" data-reveal>
           <a href="../cases/hartman-seatrade-deo-volente" data-cursor-label="Bekijk">
             <div class="tile-media">
               <img class="" src="/assets/media/cases/thumbs/hartman-seatrade-deo-volente.jpg" alt="Hartman Seatrade: Deo Volente: terug in het water" loading="lazy" decoding="async" width="1400" height="933" style="aspect-ratio:1.5;object-fit:cover">
@@ -105,7 +108,7 @@
             <span class="tile-client">Hartman Seatrade · 2026</span>
           </a>
         </article>
-        <article class="case-card case-tile" data-category="design" data-reveal>
+        <article class="case-card case-tile" data-category="design" data-filters="website-laten-maken grafisch-ontwerp seo" data-reveal>
           <a href="../cases/vee-zee-poultry-website-seo" data-cursor-label="Bekijk">
             <div class="tile-media">
               <img class="" src="/assets/media/cases/thumbs/vee-zee-poultry-website-seo.jpg" alt="Vee&amp;Zee Poultry: Vee&amp;Zee Poultry: van website tot vindbaar" loading="lazy" decoding="async" width="1400" height="933" style="aspect-ratio:1.5;object-fit:cover">
@@ -115,7 +118,7 @@
             <span class="tile-client">Vee&amp;Zee Poultry · 2026</span>
           </a>
         </article>
-        <article class="case-card case-tile" data-category="design" data-reveal>
+        <article class="case-card case-tile" data-category="design" data-filters="website-laten-maken" data-reveal>
           <a href="../cases/ten-napel-verhuur-website" data-cursor-label="Bekijk">
             <div class="tile-media">
               <img class="" src="/assets/media/cases/thumbs/ten-napel-verhuur-website.jpg" alt="Ten Napel Verhuur: Ten Napel Verhuur: huren in een paar klikken" loading="lazy" decoding="async" width="1400" height="933" style="aspect-ratio:1.5;object-fit:cover">
@@ -125,7 +128,7 @@
             <span class="tile-client">Ten Napel Verhuur · 2026</span>
           </a>
         </article>
-        <article class="case-card case-tile" data-category="design" data-reveal>
+        <article class="case-card case-tile" data-category="design" data-filters="website-laten-maken" data-reveal>
           <a href="../cases/kj-coenen-website" data-cursor-label="Bekijk">
             <div class="tile-media">
               <img class="" src="/assets/media/cases/thumbs/kj-coenen-website.jpg" alt="K.J. Coenen &amp; Zn: K.J. Coenen &amp; Zn: 80 jaar vakmanschap online" loading="lazy" decoding="async" width="1400" height="933" style="aspect-ratio:1.5;object-fit:cover">
@@ -135,7 +138,7 @@
             <span class="tile-client">K.J. Coenen &amp; Zn · 2026</span>
           </a>
         </article>
-        <article class="case-card case-tile" data-category="design" data-reveal>
+        <article class="case-card case-tile" data-category="design" data-filters="website-laten-maken grafisch-ontwerp" data-reveal>
           <a href="../cases/vlak-en-strak-website" data-cursor-label="Bekijk">
             <div class="tile-media">
               <img class="" src="/assets/media/cases/thumbs/vlak-en-strak-website.jpg" alt="Vlak en Strak: Vlak en Strak: strak werk, strakke website" loading="lazy" decoding="async" width="1400" height="933" style="aspect-ratio:1.5;object-fit:cover">
@@ -145,7 +148,7 @@
             <span class="tile-client">Vlak en Strak · 2026</span>
           </a>
         </article>
-        <article class="case-card case-tile" data-category="design" data-reveal>
+        <article class="case-card case-tile" data-category="design" data-filters="webshop-laten-maken" data-reveal>
           <a href="../cases/bosmeats-webshop" data-cursor-label="Bekijk">
             <div class="tile-media">
               <img class="" src="/assets/media/cases/thumbs/bosmeats-webshop.jpg" alt="Bosmeats: Bosmeats: premium vlees, online besteld" loading="lazy" decoding="async" width="1400" height="933" style="aspect-ratio:1.5;object-fit:cover">
@@ -245,7 +248,7 @@
     <iframe data-modal-embed title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
   </div>
   <script src="../assets/vendor/motion.js"></script>
-  <script src="../assets/js/site.js?v=52840f85"></script>
+  <script src="../assets/js/site.js?v=67f97402"></script>
   <script>window.CM_CHAT = { webhookUrl: "https://n8n.axonnmatrix.tech/webhook/dbd7eabd-1c12-44ad-8fc7-78be6fbbe16b", whatsapp: "https://wa.me/31634018819" };</script>
   <script src="../assets/js/chat.js" defer></script>
 </body>

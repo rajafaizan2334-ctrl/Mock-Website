@@ -308,7 +308,7 @@
       const f = btn.dataset.filter;
       const show = [];
       cards.forEach((c) => {
-        const match = f === "all" || c.dataset.category === f;
+        const match = f === "all" || c.dataset.category === f || (c.dataset.filters || "").split(" ").includes(f);
         c.classList.toggle("is-hidden", !match);
         if (match) show.push(c);
       });
