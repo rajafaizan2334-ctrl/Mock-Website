@@ -314,7 +314,29 @@ function voorwaardenPage() {
   });
 }
 
-function layout({ title, desc, r = "", current = "", body, bodyClass = "" }) {
+const SITE_URL = "https://captain-media.nl";
+const BUSINESS = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#business`,
+  name: "Captain Media",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/assets/img/captain-media-logo.png`,
+  image: `${SITE_URL}/assets/media/home/poster.jpg`,
+  description: "Captain Media maakt short form content (reels), aftermovies en websites voor bedrijven in Urk, Emmeloord en omgeving. Video, fotografie, design en websites onder één dak.",
+  slogan: "Sterk in beeld. Scherp in ontwerp.",
+  telephone: "+31634018819",
+  email: "info@captain-media.nl",
+  foundingDate: "2016",
+  address: { "@type": "PostalAddress", addressLocality: "Tollebeek", addressRegion: "Flevoland", addressCountry: "NL" },
+  areaServed: ["Urk", "Emmeloord", "Tollebeek", "Noordoostpolder", "Dronten", "Kampen", "Flevoland", "Nederland"].map((n) => ({ "@type": "Place", name: n })),
+  founder: { "@type": "Person", name: "Jacob-Wouter Kaptijn" },
+  knowsAbout: ["Short form content", "Reels laten maken", "Aftermovie", "Bedrijfsfilm", "Dronebeelden", "Website laten maken", "Webshop laten maken", "Grafisch ontwerp", "Bedrijfsfotografie"],
+  sameAs: [social.instagram, social.facebook, social.youtube],
+};
+const ldjson = (items) => items.map((x) => `  <script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n");
+
+function layout({ title, desc, r = "", current = "", body, bodyClass = "", schema = [] }) {
   return `<!doctype html>
 <html lang="nl">
 <head>
@@ -331,7 +353,12 @@ function layout({ title, desc, r = "", current = "", body, bodyClass = "" }) {
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="${r}assets/css/site.css?v=${ASSET_V.css}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Captain Media">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image" content="${SITE_URL}/assets/media/home/poster.jpg">
   <script>document.documentElement.classList.add("js")</script>
+${ldjson([BUSINESS, ...schema])}
 </head>
 <body class="${bodyClass}">
 ${header(r, current)}
@@ -864,7 +891,22 @@ function servicePage(s) {
     </div>
   </section>
   ${ctaFounder(r, "Klaar om je verhaal *in beeld* te zetten?", s.slug)}`;
-  return layout({ title: `${s.pageTitle || s.title} | Captain Media`, desc: `${s.short} ${s.pageTitle || s.title} door Captain Media.`, r, current: "diensten", body });
+  const svcSchema = [{
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.pageTitle || s.title,
+    serviceType: s.title,
+    description: s.intro,
+    url: `${SITE_URL}/diensten/${s.slug}`,
+    provider: { "@id": `${SITE_URL}/#business` },
+    areaServed: ["Urk", "Emmeloord", "Noordoostpolder", "Flevoland", "Nederland"].map((n) => ({ "@type": "Place", name: n })),
+  }];
+  if (s.faqs && s.faqs.length) svcSchema.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: s.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  });
+  return layout({ title: `${s.pageTitle || s.title} | Captain Media`, desc: `${s.short} ${s.pageTitle || s.title} door Captain Media.`, r, current: "diensten", body, schema: svcSchema });
 }
 
 function overPage() {
@@ -1006,6 +1048,31 @@ if (process.argv.includes("--public")) {
   for (const e of entries) cpSync(join(ROOT, e), join(out, e), { recursive: true });
   const day = new Date().toISOString().slice(0, 10);
   const urls = ["", "cases/", "diensten/", "over-ons", "contact", ...cases.map((c) => `cases/${c.slug}`), ...services.map((s) => `diensten/${s.slug}`), "privacybeleid"];
+  const llms = [
+    "# Captain Media",
+    "",
+    "> Captain Media maakt short form content (reels), aftermovies en websites voor bedrijven in Urk, Emmeloord en omgeving, en op locatie door heel Nederland. Video, fotografie, design en websites onder één dak. Opgericht in 2016 door Jacob-Wouter Kaptijn, gevestigd in Tollebeek (Noordoostpolder, Flevoland).",
+    "",
+    "## Diensten",
+    ...pillars.flatMap((p) => services.filter((x) => x.pillar === p.key).map((x) => `- [${x.title}](${SITE_URL}/diensten/${x.slug}): ${x.short}`)),
+    "",
+    "## Cases",
+    ...cases.map((c) => `- [${plain(c.title)}](${SITE_URL}/cases/${c.slug}): ${c.summary}`),
+    "",
+    "## Werkgebied",
+    "- Urk, Emmeloord, Tollebeek, Noordoostpolder, Dronten, Kampen en de rest van Flevoland; op locatie door heel Nederland.",
+    "",
+    "## Contact",
+    `- Telefoon en WhatsApp: ${site.phone}`,
+    `- E-mail: ${site.email}`,
+    `- Contactpagina: ${SITE_URL}/contact`,
+    `- Over ons: ${SITE_URL}/over-ons`,
+    `- Instagram: ${social.instagram}`,
+    `- Facebook: ${social.facebook}`,
+    `- YouTube: ${social.youtube}`,
+    "",
+  ].join("\n");
+  writeFileSync(join(out, "llms.txt"), llms);
   writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>https://captain-media.nl/${u}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   console.log("Copied site to public/ for deployment.");
 }
