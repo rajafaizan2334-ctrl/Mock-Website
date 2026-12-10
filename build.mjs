@@ -347,6 +347,7 @@ function layout({ title, desc, r = "", current = "", body, bodyClass = "", schem
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta name="theme-color" content="#0b0b0b">
+  <meta name="google-site-verification" content="tN8yqPNnenbOsUv5k-Riav-dw4cax0uhnYNWKEdGEqs">
   <link rel="icon" type="image/png" href="${r}assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
