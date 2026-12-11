@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, copyFileSync, cpSync, rmSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, copyFileSync, cpSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site, pillars, services, cases as allCases, steps, clients, reels, social } from "./src/data.mjs";
@@ -1074,6 +1074,8 @@ if (process.argv.includes("--public")) {
     "",
   ].join("\n");
   writeFileSync(join(out, "llms.txt"), llms);
+  // IndexNow key file (Bing): <32 hex>.txt in the repo root
+  for (const f of readdirSync(ROOT)) if (/^[0-9a-f]{32}\.txt$/.test(f)) copyFileSync(join(ROOT, f), join(out, f));
   writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>https://captain-media.nl/${u}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   console.log("Copied site to public/ for deployment.");
 }
